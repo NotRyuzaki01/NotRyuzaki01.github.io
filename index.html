@@ -95,6 +95,29 @@
           <button class="chip" type="button" data-filter="java" aria-pressed="false">Java</button>
         </div>
         <div class="directory-grid">
+          <article class="project-card" data-project="web">
+            <div class="project-preview" data-art="news" aria-hidden="true"><span>NEWS</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Cybersecurity</span>
+              <h3>CyberAware</h3>
+              <p>A live cybersecurity news outlet aggregating headlines from seven security feeds, with critical CVEs and plain-language guidance on staying safe.</p>
+              <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>RSS</li><li>NVD API</li><li>GitHub Pages</li></ul>
+              <div class="project-actions">
+                <a class="text-action" href="/cyberaware/">Visit CyberAware <span aria-hidden="true">↗</span></a>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <ul>
+                      <li>Pulls live headlines in the browser from The Hacker News, BleepingComputer, Krebs on Security, SecurityWeek, Dark Reading, The Record, and CISA Advisories.</li>
+                      <li>Surfaces critical, actively exploited vulnerabilities from the NVD API with patch-first guidance.</li>
+                      <li>Ships as a single static file on GitHub Pages, with a snapshot fallback if a feed is unreachable.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
           <article class="project-card" data-project="ai">
             <div class="project-preview" data-art="ai" aria-hidden="true"><span>ML</span></div>
             <div class="project-body">
@@ -188,26 +211,6 @@
           </article>
 
           <article class="project-card" data-project="games java">
-            <div class="project-preview" data-art="voice" aria-hidden="true"><span>VOICE</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Java &amp; multiplayer</span>
-              <h3>VoiceChatMod</h3>
-              <p>A Minecraft server plugin for muting and restoring player voice-chat access.</p>
-              <ul class="tags" aria-label="Technologies"><li>Java</li><li>LuckPerms</li><li>Minecraft</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: VoiceChatMod">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <p>Switches LuckPerms groups to manage voice-chat access. Server administrators can configure the group mappings, and players receive action-bar and chat feedback.</p>
-                    <a href="https://github.com/NotRyuzaki01/VoiceChatMod">VoiceChatMod source on GitHub</a>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="games java">
             <div class="project-preview" data-art="plugin" aria-hidden="true"><span>SDK</span></div>
             <div class="project-body">
               <span class="eyebrow">Java &amp; server plugins</span>
@@ -231,29 +234,6 @@
             </div>
           </article>
 
-          <article class="project-card" data-project="cloud">
-            <div class="project-preview" data-art="lab" aria-hidden="true"><span>CI/CD</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Automation &amp; containers</span>
-              <h3>CI/CD &amp; Virtualization Labs</h3>
-              <p>GitHub Actions pipelines for Python and Flask projects, plus container-based virtualization labs.</p>
-              <ul class="tags" aria-label="Technologies"><li>GitHub Actions</li><li>Docker</li><li>Python</li><li>Flask</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: CI/CD and Virtualization Labs">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <p>Practiced automated testing and deployment with GitHub Actions and used Docker for hands-on virtualization labs.</p>
-                    <ul>
-                      <li><a href="https://github.com/NotRyuzaki01/calculator-ci">Calculator CI</a></li>
-                      <li><a href="https://github.com/NotRyuzaki01/flask-ci">Flask CI</a></li>
-                      <li><a href="https://github.com/NotRyuzaki01/lab9-virtualization">Virtualization lab</a></li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
 
