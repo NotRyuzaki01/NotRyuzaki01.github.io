@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="CyberAware — the latest cybersecurity news, actively exploited vulnerabilities, and plain-language steps to stay protected.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23e03131'/%3E%3Ccircle cx='50' cy='50' r='16' fill='white'/%3E%3C/svg%3E">
+<title>CyberAware — Cybersecurity News &amp; Vulnerability Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#0c1420; --muted:#55636f; --line:#c9d2da;
+  --red:#d92b2b; --red-soft:#fdecec; --amber:#b7791f; --amber-soft:#fdf3e0;
+  --teal:#0b7285; --teal-soft:#e3f4f7; --green:#1e7e46; --green-soft:#e6f4ea;
+  --mast:#0c1420; --mast-ink:#f4f7fa; --chip:#e3e9ee;
+  --shadow:0 1px 2px rgba(12,20,32,.08),0 8px 24px rgba(12,20,32,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#080d14; --paper:#101822; --ink:#e8eef4; --muted:#93a3b1; --line:#26333f;
+    --red:#ff6b6b; --red-soft:#2b1416; --amber:#e8b44a; --amber-soft:#2a2110;
+    --teal:#4dd0e1; --teal-soft:#0d242b; --green:#5fce8a; --green-soft:#10241a;
+    --mast:#05080d; --mast-ink:#eef4f9; --chip:#1a2632;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} .ticker-track{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+button,select,input{font:inherit;min-height:40px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.mono{font-family:"IBM Plex Mono",monospace}
+
+/* Masthead */
+.masthead{background:var(--mast);color:var(--mast-ink);background-image:radial-gradient(circle at 88% -20%,rgba(217,43,43,.35),transparent 42%),radial-gradient(circle at 4% 120%,rgba(11,114,133,.35),transparent 45%)}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;font-size:13px;color:#aebfcc;border-bottom:1px solid rgba(255,255,255,.14)}
+.status{display:inline-flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#e8b44a;flex:none}
+.dot.live{background:#3ddc84;box-shadow:0 0 0 4px rgba(61,220,132,.18)}
+#refreshBtn{background:transparent;color:var(--mast-ink);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 16px;cursor:pointer;font-weight:600;font-size:13px}
+#refreshBtn:hover{border-color:#fff}
+#refreshBtn[disabled]{opacity:.55;cursor:wait}
+.mast-main{padding:34px 0 26px;text-align:center}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#ff8585;margin:0 0 10px}
+h1{font-size:clamp(52px,11vw,104px);line-height:.95;margin:0;font-weight:900;letter-spacing:-.03em}
+h1 .aware{color:#ff5252}
+.tagline{font-family:"Source Serif 4",Georgia,serif;font-size:clamp(17px,2.6vw,22px);color:#c7d3de;margin:14px auto 0;max-width:680px}
+nav.sections{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 0 22px}
+nav.sections a{text-decoration:none;font-weight:600;font-size:14px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22)}
+nav.sections a:hover{background:rgba(255,255,255,.1)}
+
+/* Ticker */
+.ticker{background:var(--red);color:#fff;overflow:hidden;display:flex;align-items:stretch}
+.ticker-label{flex:none;background:#8f1717;font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;padding:10px 14px;z-index:1}
+.ticker-viewport{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker-track{display:flex;gap:56px;white-space:nowrap;padding-left:24px;animation:tick 70s linear infinite;font-size:14px;font-weight:600}
+.ticker-track a{text-decoration:none}
+.ticker-track a:hover{text-decoration:underline}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Pulse */
+.pulse{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:26px 0 6px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:clamp(24px,3.4vw,36px);line-height:1;font-weight:900;letter-spacing:-.02em}
+.stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.stat.hot b{color:var(--red)}
+
+section{padding:34px 0 6px}
+.sec-head{display:block;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:20px}
+.sec-head h2{font-size:clamp(26px,4vw,38px);margin:0;font-weight:900;letter-spacing:-.02em}
+.sec-head p{margin:8px 0 0;color:var(--muted);font-size:14.5px;max-width:560px}
+.sec-head .kicker{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);width:100%;margin:0}
+
+/* Lead */
+.lead-grid{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:22px}
+.lead-card{padding:30px;border-top:6px solid var(--red)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;background:var(--chip);color:var(--ink)}
+.badge.ransomware{background:var(--red-soft);color:var(--red)}
+.badge.breach{background:var(--amber-soft);color:var(--amber)}
+.badge.vulnerability{background:var(--teal-soft);color:var(--teal)}
+.badge.phishing{background:var(--amber-soft);color:var(--amber)}
+.badge.malware{background:var(--red-soft);color:var(--red)}
+.badge.ai{background:var(--green-soft);color:var(--green)}
+.lead-card h3{font-size:clamp(28px,4.4vw,44px);line-height:1.08;margin:14px 0 12px;font-weight:900;letter-spacing:-.02em}
+.lead-card h3 a,.story h3 a,.wire-item h3 a{text-decoration:none}
+.lead-card h3 a:hover,.story h3 a:hover,.wire-item h3 a:hover{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:3px}
+.dek{font-family:"Source Serif 4",Georgia,serif;font-size:18px;color:var(--muted);margin:0 0 16px}
+.meaning{background:var(--teal-soft);border-radius:12px;padding:14px 16px;font-size:14.5px}
+.meaning b{color:var(--teal)}
+.top-list{display:flex;flex-direction:column;gap:14px}
+.story{padding:18px 20px}
+.story h3{font-size:19px;line-height:1.25;margin:8px 0 6px;font-weight:800}
+.story p{margin:0;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Wire controls */
+.controls{display:flex;flex-direction:column;gap:12px;align-items:stretch;margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 15px;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;gap:10px;min-width:0;max-width:100%}
+.search input,.search select{flex:1 1 0;min-width:0;width:100%;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);padding:9px 14px}
+.wire{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.wire-item{padding:20px;display:flex;flex-direction:column;gap:8px}
+.wire-item h3{font-size:19px;line-height:1.28;margin:2px 0 0;font-weight:800}
+.wire-item p{margin:0;color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wire-item .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:8px}
+.read{font-weight:800;font-size:14px;color:var(--red);text-decoration:none;padding:8px 2px}
+.read:hover{text-decoration:underline}
+details.tip{font-size:14px}
+details.tip summary{cursor:pointer;font-weight:700;color:var(--teal);padding:8px 0;min-height:36px}
+details.tip div{background:var(--teal-soft);border-radius:10px;padding:12px 14px}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 20px}
+.more-row{text-align:center;margin:20px 0 4px}
+.more-btn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:12px 28px;font-weight:800;cursor:pointer}
+
+/* KEV + CVE */
+.kev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.kev{padding:20px;border-left:6px solid var(--red);min-width:0;overflow-wrap:anywhere}
+.kev h3{margin:8px 0 6px;font-size:18px;line-height:1.3}
+.kev p{margin:0 0 10px;color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kev .facts{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.kev .facts b{color:var(--red)}
+.cve-list{display:flex;flex-direction:column;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.cve{display:grid;grid-template-columns:86px 1fr auto;gap:16px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.cve:last-child{border-bottom:0}
+.score{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;text-align:center;border-radius:12px;padding:10px 4px;background:var(--red-soft);color:var(--red)}
+.score small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.cve h3{margin:0 0 4px;font-size:15.5px}
+.cve h3 a{text-decoration:none}.cve h3 a:hover{text-decoration:underline}
+.cve p{margin:0;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cve time{font-size:12.5px;color:var(--muted);white-space:nowrap}
+
+/* Protect */
+.protect-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:18px;align-items:start}
+.check-item{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check-item:last-child{border-bottom:0}
+.check-item input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--green);min-height:22px}
+.check-item b{display:block;font-size:15.5px}
+.check-item span{color:var(--muted);font-size:13.5px}
+.check-item.done b{text-decoration:line-through;color:var(--muted)}
+.progress{height:10px;background:var(--chip);border-radius:999px;overflow:hidden;margin:6px 0 14px}
+.progress i{display:block;height:100%;width:0;background:var(--green);border-radius:999px;transition:width .35s ease}
+.playbooks{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.playbook{padding:20px}
+.playbook .ico{font-size:26px;line-height:1}
+.playbook h3{margin:10px 0 6px;font-size:17px}
+.playbook p{margin:0;color:var(--muted);font-size:14px}
+
+/* Sources */
+.sources{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.source{padding:18px 20px}
+.source h3{margin:0 0 6px;font-size:16px}
+.source h3 a{text-decoration:none}.source h3 a:hover{text-decoration:underline}
+.source p{margin:0;color:var(--muted);font-size:13.5px}
+.source .via{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--teal);display:block;margin-top:10px;word-break:break-all}
+footer{margin-top:48px;background:var(--mast);color:#aebfcc;padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;font-size:13.5px}
+footer b{color:var(--mast-ink);font-size:17px}
+footer a{color:#ff8585}
+
+@media (max-width:900px){
+  .pulse{grid-template-columns:repeat(2,1fr)}
+  .pulse .stat:last-child{grid-column:1/-1}
+  .lead-grid,.protect-grid{grid-template-columns:1fr}
+  .sources{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .controls{flex-direction:column;align-items:stretch}
+  .wrap{padding:0 14px}
+  .wire,.kev-grid,.playbooks,.sources{grid-template-columns:minmax(0,1fr)}
+  .lead-card{padding:22px}
+  .cve{grid-template-columns:64px 1fr}
+  .cve time{display:none}
+  .ticker-label{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="topbar">
+      <span id="todayLine">Cybersecurity news, vulnerabilities &amp; protection</span>
+      <span class="status"><span class="dot" id="statusDot"></span><span id="statusText">Loading…</span></span>
+      <button id="refreshBtn" type="button">↻ Refresh live feeds</button>
+    </div>
+    <div class="mast-main">
+      <p class="eyebrow">Know the threat · Patch the hole · Stay protected</p>
+      <h1>Cyber<span class="aware">Aware</span></h1>
+      <p class="tagline">The day’s attacks, breaches and actively exploited vulnerabilities from seven trusted security sources — translated into what they mean for you, and what to do about them.</p>
+    </div>
+    <nav class="sections" aria-label="Sections">
+      <a href="#top">Top stories</a><a href="#wire">The Wire</a><a href="#exploited">Exploited now</a>
+      <a href="#critical">Critical CVEs</a><a href="#protect">Protect yourself</a><a href="#sources">Sources &amp; APIs</a>
+    </nav>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Latest headlines">
+  <span class="ticker-label">Latest</span>
+  <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+</div>
+
+<main class="wrap">
+  <div class="pulse" id="pulse" aria-label="Threat pulse"></div>
+
+  <section id="top">
+    <div class="sec-head"><p class="kicker">Front page</p><h2>Top stories</h2><p>The lead story and the most significant reports across every source we track.</p></div>
+    <div class="lead-grid">
+      <article class="card lead-card" id="leadCard"></article>
+      <div class="top-list" id="topList"></div>
+    </div>
+  </section>
+
+  <section id="wire">
+    <div class="sec-head"><p class="kicker">All sources, one feed</p><h2>The Wire</h2><p>Search and filter every headline. Open “What this means for you” on any story for the plain-language takeaway.</p></div>
+    <div class="controls">
+      <div class="chips" id="catChips" role="group" aria-label="Filter by category"></div>
+      <div class="search">
+        <input id="searchBox" type="search" placeholder="Search headlines…" aria-label="Search headlines">
+        <select id="sourceSel" aria-label="Filter by source"><option value="">All sources</option></select>
+      </div>
+    </div>
+    <div class="wire" id="wireList"></div>
+    <div class="more-row"><button class="more-btn" id="moreBtn" type="button">Show more stories</button></div>
+  </section>
+
+  <section id="exploited">
+    <div class="sec-head"><p class="kicker">CISA Known Exploited Vulnerabilities</p><h2>Exploited now — patch these first</h2><p>Flaws attackers are <em>already</em> using in the wild, from CISA’s catalog. If you run this software, updating it is not optional.</p></div>
+    <div class="kev-grid" id="kevList"></div>
+  </section>
+
+  <section id="critical">
+    <div class="sec-head"><p class="kicker">National Vulnerability Database</p><h2>Critical CVEs this week</h2><p>Newly published vulnerabilities scoring 9.0+ (critical) on the CVSS scale, straight from the NVD API.</p></div>
+    <div class="cve-list" id="cveList"></div>
+  </section>
+
+  <section id="protect">
+    <div class="sec-head"><p class="kicker">Plain-language defence</p><h2>Protect yourself</h2><p>Most attacks succeed through the same handful of doors. Close them, and the headlines above stay someone else’s problem.</p></div>
+    <div class="protect-grid">
+      <div class="card">
+        <h3 style="margin:0 0 4px;font-size:19px">The stay-protected checklist</h3>
+        <p style="margin:0;color:var(--muted);font-size:13.5px" id="checkSummary">Tick each one off as you confirm it.</p>
+        <div class="progress" aria-hidden="true"><i id="checkBar"></i></div>
+        <div id="checkList"></div>
+      </div>
+      <div class="playbooks" id="playbooks"></div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <div class="sec-head"><p class="kicker">Transparency</p><h2>Sources &amp; how it works</h2><p>CyberAware is a static page with no server and no API keys. Your browser pulls public feeds directly; if a feed is unreachable, the most recent snapshot baked into the page is shown instead, clearly dated.</p></div>
+    <div class="sources" id="sourceCards"></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>CyberAware</b> · Stay aware, stay protected.</span>
+    <span id="footNote">Headlines belong to their publishers — every story links to the original report.</span>
+  </div>
+</footer>
+
+<script>
+var SNAPSHOT = {"as_of": "2026-12-12T01:03:04.429160Z", "kev_catalog": "2026.12.11", "kev_count": 1826, "articles": [{"title": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data", "link": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html", "source": "The Hacker News", "date": "2026-12-11 16:41:37", "desc": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), a"}, {"title": "Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers", "link": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html", "source": "The Hacker News", "date": "2026-12-11 13:37:18", "desc": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read "}, {"title": "Inside Pentera Apps: How an AI Agent Reasons Through an Attack", "link": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html", "source": "The Hacker News", "date": "2026-12-11 12:40:00", "desc": "Everything looked right. A television was listed at $599.99, the shopping cart showed the correct price, and checkout worked the way it should. But an AI agent testing the retail site challenged whether checkout would accept a different price supplied by the customer. It placed an order for 1 cent, and the store confir"}, {"title": "GitHub Confirms Enterprise Customer Data Exposure in Breach of About 4,300 Internal Repositories", "link": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html", "source": "The Hacker News", "date": "2026-12-11 12:00:03", "desc": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers were notified yesterday, when the Microsoft-owned developer platform published t"}, {"title": "SharePoint 0-Day Exploited 2 Months Pre-Patch, NetScaler Hit With Firmware-Resistant Bootkit", "link": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html", "source": "The Hacker News", "date": "2026-12-11 09:19:37", "desc": "A security flaw impacting Microsoft SharePoint Server was exploited as a zero-day by a suspected China-nexus cyber espionage cluster dubbed Plume Castle (formerly UNC6851) two months before it was patched by Microsoft. That's according to new findings from Google Threat Intelligence Group (GTIG) and Mandiant, which att"}, {"title": "GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls", "link": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html", "source": "The Hacker News", "date": "2026-12-11 08:13:21", "desc": "GitLab has been hiding instructions for AI coding agents inside issue and task pages, known in the product as work items, since its 19.2 release cycle in July. The hidden block ships in the product itself, and one of its instructions sends agents to a file on gitlab.com that the company can change at any time. An agent"}, {"title": "Thai Opposition Leader's iPhone Hacked With Spyware Built to Survive Reboots and iOS Updates", "link": "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html", "source": "The Hacker News", "date": "2026-12-11 07:19:57", "desc": "The iPhone of Thai opposition leader Natthaphong Ruengpanyawut was hacked at least 5 times between February and June with spyware made by Paragon, the University of Toronto's Citizen Lab said in a report published yesterday. Some functions of the spyware, including message theft, were designed to survive restarts and i"}, {"title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass", "link": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html", "source": "The Hacker News", "date": "2026-12-11 07:06:30", "desc": "Citrix has published security updates to address multiple security flaws in customer-managed NetScaler ADC, NetScaler Gateway, and NetScaler Console products. \"As part of our commitment to continuously improving product security, Cloud Software Group has expanded its secure development lifecycle by integrating advanced"}, {"title": "Hackers Use Malicious Chrome Extension to Hijack Bank Transfers and Hide Payment Fraud", "link": "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html", "source": "The Hacker News", "date": "2026-12-11 06:35:13", "desc": "Attackers are using a malicious Chrome extension to take over online banking sessions and quietly reroute victims' money, the Milan-based fraud-prevention company Cleafy said this week. The kit, which the company calls WalletLink, runs inside the browser on a victim's Windows computer and changes the recipient, and som"}, {"title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability", "link": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html", "source": "The Hacker News", "date": "2026-12-11 05:03:54", "desc": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild. The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence. \"Successful"}, {"title": "Ryanair data breach at payment provider impacts 500,000 passengers", "link": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/", "source": "BleepingComputer", "date": "2026-12-11 20:16:48", "desc": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. [...]"}, {"title": "Logitech Harmony cloud outage leaves TV remotes unusable for days", "link": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/", "source": "BleepingComputer", "date": "2026-12-11 19:28:28", "desc": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices. [...]"}, {"title": "Czech government shuts down IT systems to contain cyberattack", "link": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/", "source": "BleepingComputer", "date": "2026-12-11 18:20:25", "desc": "The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as \"very serious and powerful.\" [...]"}, {"title": "Unpatched critical orjson Python library flaws allow code execution", "link": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/", "source": "BleepingComputer", "date": "2026-12-11 17:48:35", "desc": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]"}, {"title": "FL Studio tells users 'please update' to fix code execution flaw", "link": "https://www.bleepingcomputer.com/news/security/fl-studio-tells-users-please-update-to-fix-code-execution-flaw/", "source": "BleepingComputer", "date": "2026-12-11 17:30:58", "desc": "Image-Line is emailing FL Studio users to install an 'important' security update fixing a code execution flaw in every version from FruityLoops 2.7 through 2026.1. Opening a crafted .flp project file can run code on a user's computer. The company says it had never seen a malicious project file until late 2026. [...]"}, {"title": "Police seize Chaos ransomware sites, confirm link to BlackSuit", "link": "https://www.bleepingcomputer.com/news/security/police-seize-chaos-ransomware-sites-confirm-link-to-blacksuit/", "source": "BleepingComputer", "date": "2026-12-11 17:09:20", "desc": "In a joint press release on December 8, the Oldenburg Public Prosecutor's Office and the Lower Saxony State Criminal Police Office (LKA) said investigators had continued monitoring the ransomware gang after the July 2025 BlackSuit takedown. [...]"}, {"title": "Telecom is a Production System: Closing the Enterprise Security Blind Spot", "link": "https://www.bleepingcomputer.com/news/security/telecom-is-a-production-system-closing-the-enterprise-security-blind-spot/", "source": "BleepingComputer", "date": "2026-12-11 15:01:11", "desc": "Enterprises invest heavily in securing endpoints, cloud infrastructure, and identity systems, yet mobile networks remain a significant security blind spot. Learn why businesses need to treat mobile connectivity as critical infrastructure and how to defend against threats at the carrier level. [...]"}, {"title": "GitHub says hackers breached 4,300 internal repos in May incident", "link": "https://www.bleepingcomputer.com/news/security/github-says-hackers-breached-4-300-internal-repos-in-may-incident/", "source": "BleepingComputer", "date": "2026-12-11 10:58:58", "desc": "In an update published Thursday, GitHub said that attackers breached approximately 4,300 internal repositories in a May 2026 incident. [...]"}, {"title": "F5 warns of BIG-IP APM, AI security zero-days exploited in attacks", "link": "https://www.bleepingcomputer.com/news/security/f5-patches-big-ip-apm-ai-security-flaws-exploited-as-zero-days/", "source": "BleepingComputer", "date": "2026-12-11 09:34:17", "desc": "F5 Networks warned customers to patch vulnerabilities in BIG-IP APM, AI Guardrails, and AI Red Team that have been exploited in zero-day attacks. [...]"}, {"title": "Microsoft confirms Windows Hello issues after December updates", "link": "https://www.bleepingcomputer.com/news/microsoft/microsoft-confirms-windows-hello-issues-after-december-updates/", "source": "BleepingComputer", "date": "2026-12-11 08:23:15", "desc": "Microsoft is working to resolve a known issue that prevents some customers from signing in to their accounts using Windows Hello after installing the December KB5135566 security update. [...]"}, {"title": "Sanctioned Exchange Cryptomus Rebrands, Embraces Botnet Model", "link": "https://krebsonsecurity.com/2026/12/sanctioned-exchange-cryptomus-rebrands-embraces-botnet-model/", "source": "Krebs on Security", "date": "2026-12-11 13:07:34", "desc": "Cryptomus, a cybercrime-friendly cryptocurrency exchange recently sanctioned by the United Kingdom for processing billions of dollars in transactions benefiting Russian banks, is now undertaking its fifth reincarnation. In the weeks since the U.K. sanctions, Cryptomus -- currently transitioning to a new brand name \"Eni"}, {"title": "Microsoft Patches 1,300+ Flaws, Warns of Exchange Zero-Day", "link": "https://krebsonsecurity.com/2026/12/microsoft-patches-1300-flaws-warns-of-exchange-zero-day/", "source": "Krebs on Security", "date": "2026-12-09 00:42:14", "desc": "Microsoft today released updates to plug more than 1,300 security holes in Windows and related software, the second-largest Patch Tuesday ever for Redmond. The software giant also warned that attackers are exploiting a critical, as-yet unpatched bug in Outlook Web Access to read or send email from vulnerable Exchange S"}, {"title": "Lawmakers Probe Data Security at ID Verification Firms", "link": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/", "source": "Krebs on Security", "date": "2026-12-02 15:17:48", "desc": "Lawmakers in the House and Senate are investigating the data security and privacy practices of leading ID verification companies, following the recent data breach at IDScan.net that exposed digital scans of more than 153 million drivers licenses from people in the United States and Canada. Meanwhile, a study examining "}, {"title": "CTO of \u2018RansomwareHelp\u2019 Indicted for Wire Fraud", "link": "https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/", "source": "Krebs on Security", "date": "2026-11-21 00:36:39", "desc": "The chief technology officer and co-founder of ransomwarehelp.com, a six year old Florida business that claimed to use \"advanced cryptographic tools\" to restore data locked by ransomware, has been charged with wire fraud after an FBI sting operation found the company was simply paying the attackers for a decryption key"}, {"title": "Attackers Used Optimizely to A/B Test Malware on Top Websites", "link": "https://krebsonsecurity.com/2026/11/attackers-used-optimizely-to-a-b-test-malware-on-top-websites/", "source": "Krebs on Security", "date": "2026-11-18 02:52:04", "desc": "At least 178 top web destinations unwittingly served a variety of malware exploits against visitors over the past 24 hours thanks to a security vulnerability involving Optimizely, a company that helps websites customize user experiences and test out new features. Experts say the incident, which saw data-stealing malici"}, {"title": "Who Runs the Ransomware Group Qilin?", "link": "https://krebsonsecurity.com/2026/11/who-runs-the-ransomware-group-qilin/", "source": "Krebs on Security", "date": "2026-11-11 18:06:01", "desc": "The cybercrime group Qilin has emerged as the world's most active ransomware affiliate program, claiming at least 365 victim organizations in the past three months alone. But even top Russian hackers make operational security mistakes, and the administrator of Qilin has made a few key missteps over the last decade that"}, {"title": "Microsoft Fixes Nearly 1,100 Security Vulnerabilities", "link": "https://krebsonsecurity.com/2026/11/microsoft-fixes-nearly-1100-security-vulnerabilities/", "source": "Krebs on Security", "date": "2026-11-10 21:55:03", "desc": "Microsoft did another four-digit patch drop today, releasing updates to fix almost 1,100 security vulnerabilities in its Windows operating systems and supported software. This month's Patch Tuesday addresses 63 critical flaws -- including a zero-day in Microsoft Outlook -- and comes amid important security updates from"}, {"title": "Want to Rent an Internet Address at the White House?", "link": "https://krebsonsecurity.com/2026/11/want-to-rent-an-internet-address-at-the-white-house/", "source": "Krebs on Security", "date": "2026-11-05 04:36:17", "desc": "Several staffers at the White House are using computers or mobile devices equipped with residential proxy services that render their internet address available for others to rent, security experts warned today. One of the proxy services is a Russian company whose founder's web hosting business was ground zero for cyber"}, {"title": "Tech Firms Dismantle Botnet That Turned 1.3M TV Boxes Into Proxies", "link": "https://krebsonsecurity.com/2026/11/tech-firms-dismantle-botnet-that-turned-1-3m-tv-boxes-into-proxies/", "source": "Krebs on Security", "date": "2026-11-03 02:24:31", "desc": "Google said today it worked with industry partners to dismantle a botnet made up of more than 1.3 million Android TV set-top boxes that ship with malicious software which secretly rents the user's Internet connection out to strangers and conducts advertising fraud. Experts involved in the takedown say the action is lik"}, {"title": "Widespread PHP Flaw May Cause Many Site Outages Today", "link": "https://krebsonsecurity.com/2026/10/widespread-php-flaw-may-cause-many-site-outages-today/", "source": "Krebs on Security", "date": "2026-10-21 15:26:07", "desc": "Expect to see quite a few websites serving \"404\" or \"Page Not Found\" errors today: Nearly 70 percent of websites need to update their core software to fix a pair of vulnerabilities that allow an attacker to seize full control over affected servers. Experts say there are working exploits for the flaws, and that these cr"}, {"title": "In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban", "link": "https://www.securityweek.com/in-other-news-cyber-command-hack-celebrity-passports-exposed-chinese-car-ban/", "source": "SecurityWeek", "date": "2026-12-11 15:25:18", "desc": "Noteworthy stories that might have slipped under the radar: 3.8 million caught up in Christian dating site hack, Changi Airport intrusion hits 1.7 million travelers, LawfulRAT Mac malware. The post In Other News: Cyber Command Hack, Celebrity Passports Exposed, Chinese Car Ban appeared first on SecurityWeek ."}, {"title": "Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time?", "link": "https://www.securityweek.com/your-board-knows-the-cybersecurity-budget-does-it-know-the-recovery-time/", "source": "SecurityWeek", "date": "2026-12-11 14:15:00", "desc": "Preventing cyberattacks matters. But boards also need to know what happens when defenses fail\u2014and whether the business can keep operating while critical systems recover. The post Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time? appeared first on SecurityWeek ."}, {"title": "IBM Eyes $30 Billion Quantum Business as Pressure Mounts to Modernize Encryption", "link": "https://www.securityweek.com/ibm-eyes-30-billion-quantum-business-as-pressure-mounts-to-modernize-encryption/", "source": "SecurityWeek", "date": "2026-12-11 14:00:00", "desc": "Big Blue is expanding its post-quantum cybersecurity offerings as advances in AI and quantum computing put pressure on organizations to overhaul their cryptographic infrastructure. The post IBM Eyes $30 Billion Quantum Business as Pressure Mounts to Modernize Encryption appeared first on SecurityWeek ."}, {"title": "GitHub Confirms Customer Data Stolen in May Cyberattack", "link": "https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/", "source": "SecurityWeek", "date": "2026-12-11 13:32:50", "desc": "A third-party review found names, business contacts and account details in some of the 4,300 internal repositories copied by hackers. The post GitHub Confirms Customer Data Stolen in May Cyberattack appeared first on SecurityWeek ."}, {"title": "Authorities Dismantle Chaos Ransomware Infrastructure", "link": "https://www.securityweek.com/authorities-dismantle-chaos-ransomware-infrastructure/", "source": "SecurityWeek", "date": "2026-12-11 12:15:28", "desc": "Investigators seized the group\u2019s Tor-based domains, and four suspected group members were arrested in Ukraine. The post Authorities Dismantle Chaos Ransomware Infrastructure appeared first on SecurityWeek ."}, {"title": "Avant Data Breach Impacts Close to 11 Million People", "link": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/", "source": "SecurityWeek", "date": "2026-12-11 11:54:55", "desc": "With nearly 11 million people affected, the incident ranks among the largest data breaches disclosed in 2026. The post Avant Data Breach Impacts Close to 11 Million People appeared first on SecurityWeek ."}, {"title": "Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability", "link": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/", "source": "SecurityWeek", "date": "2026-12-11 10:42:05", "desc": "CVE-2026-0342 is an improper validation bug in PAN-OS\u2019s SAML authentication that could lead to denial-of-service (DoS). The post Palo Alto Firewalls Targeted via Newly Patched SAML Vulnerability appeared first on SecurityWeek ."}, {"title": "Intel\u2019s Etherscape Attack Turns Network Cards Into a VM Escape Route", "link": "https://www.securityweek.com/intels-etherscape-attack-turns-network-cards-into-a-vm-escape-route/", "source": "SecurityWeek", "date": "2026-12-11 09:33:14", "desc": "Intel\u2019s INT31 team showed how a malicious cloud tenant could escape a VM and run code in the host kernel via network card drivers. The post Intel\u2019s Etherscape Attack Turns Network Cards Into a VM Escape Route appeared first on SecurityWeek ."}, {"title": "Microsoft Ships Out-of-Band Fix for Another Exploited IIS Flaw", "link": "https://www.securityweek.com/microsoft-ships-out-of-band-fix-for-another-exploited-iis-flaw/", "source": "SecurityWeek", "date": "2026-12-11 08:56:38", "desc": "There are more than 2 million internet-accessible IIS servers and approximately 17.8 million IIS web properties. The post Microsoft Ships Out-of-Band Fix for Another Exploited IIS Flaw appeared first on SecurityWeek ."}, {"title": "Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says", "link": "https://www.securityweek.com/hack-of-fbi-jobs-portal-compromised-personal-information-on-at-least-100000-people-lawmaker-says/", "source": "SecurityWeek", "date": "2026-12-11 08:15:39", "desc": "The information of White House personnel, federal judges and congressional staff was compromised. The post Hack of FBI Jobs Portal Compromised Personal Information on at Least 100,000 People, Lawmaker Says appeared first on SecurityWeek ."}, {"title": "International Police Take Down Chaos Ransomware, Arrest 4", "link": "https://www.darkreading.com/threat-intelligence/police-take-down-chaos-ransomware-arrest-4", "source": "Dark Reading", "date": "2026-12-11 21:13:30", "desc": "It's the group's second takedown in two years. This time authorities seized less money but managed to apprehend a handful of members."}, {"title": "NemesIIS Exploitation Surges as Attackers Hunt for ASP.NET Keys", "link": "https://www.darkreading.com/vulnerabilities-threats/nemesiis-exploitation-surges-attackers-asp-net-keys", "source": "Dark Reading", "date": "2026-12-11 18:26:41", "desc": "The critical flaw impacting Microsoft Internet Information Services (IIS) has been exploited in several thousand attacks so far, and patching may not be enough to fully mitigate the threat."}, {"title": "GitHub Tightens Security For Development Workflows, But Threats Persist", "link": "https://www.darkreading.com/application-security/github-tightens-development-workflows-threats-persist", "source": "Dark Reading", "date": "2026-12-11 18:24:17", "desc": "Last week, GitHub closed one oft-exploited loophole in the workflow for public software repositories, but many still remain, say experts."}, {"title": "Researchers Trick Offensive AI Agents Into Playing Video Games", "link": "https://www.darkreading.com/cybersecurity-operations/researchers-trick-offensive-ai-agents-video-games", "source": "Dark Reading", "date": "2026-12-10 21:43:49", "desc": "The agents chased Tetris, NetHack, and Frogger challenges instead of exploiting real AWS vulnerabilities, showing how games can buy defenders time to respond."}, {"title": "Who Knew DNA Could Secure Data Storage?", "link": "https://www.darkreading.com/endpoint-security/who-knew-dna-good-secure-data-storage", "source": "Dark Reading", "date": "2026-12-10 20:38:29", "desc": "New futuristic technology can replace hard drives and tapes with blocks of DNA to cope with artificial intelligence-driven data growth and heightened security concerns."}, {"title": "Sharing Isn't Caring: Break One System, Chill a Whole Industry", "link": "https://www.darkreading.com/cyber-risk/sector-shared-systems-driving-risk", "source": "Dark Reading", "date": "2026-12-10 19:38:50", "desc": "Entire industries are increasingly relying on the same operational technology and software supply chains, which is driving up the economic impact of cyberattacks, experts warn."}, {"title": "Emperador Ransomware Attack Spills From One Company to Another", "link": "https://www.darkreading.com/cyberattacks-data-breaches/emperador-ransomware-attack-one-company-another", "source": "Dark Reading", "date": "2026-12-10 16:33:02", "desc": "The Imperialis threat group used credentials obtained from one intrusion to target a sister company in a coordinated attack."}, {"title": "Glucose Monitor Bugs Could Open Door to Fatal Overdoses", "link": "https://www.darkreading.com/vulnerabilities-threats/glucose-monitor-bugs-fatal-overdoses", "source": "Dark Reading", "date": "2026-12-10 11:20:00", "desc": "Diabetes monitors can be hacked, but certain Chinese IoT vendors aren't rushing to fix them. This poses a real, if not likely, risk to diabetes patients, especially those using automatic insulin pumps."}, {"title": "Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation", "link": "https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation", "source": "Dark Reading", "date": "2026-12-09 22:52:05", "desc": "CVE-2026-142748, a remote code execution flaw affecting Microsoft's Internet Information Services (IIS), could have a broad reach across the tech ecosystem."}, {"title": "Fortra Confirms Cobalt Strike Disruption Was a Cyberattack", "link": "https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack", "source": "Dark Reading", "date": "2026-12-09 21:14:07", "desc": "The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack, with an AI-assisted component."}, {"title": "CISA failed to test cyber tools deployed to nearly 100 federal agencies, DHS watchdog says", "link": "https://therecord.media/cisa-failed-to-test-cyber-tools-deployed-to-100-federal-agencies", "source": "The Record", "date": "2026-12-11 21:22:00", "desc": "The report focuses on the agency\u2019s Continuous Diagnostics and Mitigation (CDM) program, which provides \u201ccontinuous monitoring, diagnostic and mitigation tools to strengthen the security posture\u201d of covered federal agencies\u2019 systems and computer networks."}, {"title": "Cyberattack on investment giant Principal bars millions from accessing retirement accounts", "link": "https://therecord.media/principal-investments-cyberattack-disruption-for-customers", "source": "The Record", "date": "2026-12-11 21:02:00", "desc": "After pulling its customer-facing systems offline on December 3, Principal has spent more than a week trying to restore them."}, {"title": "Think tank rejects idea of Cyber Force, saying it would \u2018create new seams\u2019", "link": "https://therecord.media/nasem-report-rejects-idea-cyber-force", "source": "The Record", "date": "2026-12-11 19:44:00", "desc": "The National Academies of Sciences, Engineering, and Medicine (NASEM) said it \"recommends adopting workforce and acquisition reforms but recommends against starting a new cyber service.\""}, {"title": "US Labor Department coordinating with states after cyberattacks on unemployment systems", "link": "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident", "source": "The Record", "date": "2026-12-11 18:55:00", "desc": "The Department of Labor told Recorded Future News that it is coordinating with multiple state agencies to address the outages, which were first reported on Thursday."}, {"title": "Vulnerabilities in six countries\u2019 immigration systems allow broad access to passports", "link": "https://therecord.media/passport-systems-breached-hacked-researcher-eaton-zveare", "source": "The Record", "date": "2026-12-11 16:28:00", "desc": "Researcher Eaton Zveare breached the passport systems of six countries and posted information about the vulnerabilities he exploited, as well as redacted images from celebrities' and politicians' passports."}, {"title": "Key cyber nominees clear Senate panel but face hurdles to confirmation", "link": "https://therecord.media/key-cyber-nominees-clear-senate-panel", "source": "The Record", "date": "2026-12-11 15:19:00", "desc": "The panel voted along party lines to send both Michael LoSapio, the pick to lead Cybersecurity and Infrastructure Security Agency (CISA), and Kirsten Davies, who was tapped to be the next National Cyber Director, to the full Senate."}, {"title": "Consumer gift card balances are vanishing amid a wave of cyberattacks", "link": "https://therecord.media/runa-britain-gift-card-cyberattacks", "source": "The Record", "date": "2026-12-11 14:11:00", "desc": "Runa, a British gift card provider, and several of its business customers have filed breach reports. Meanwhile consumers are left struggling to figure out who should reimburse them."}, {"title": "Cyberattack on Czech Interior Ministry disrupts public services nationwide", "link": "https://therecord.media/cyberattack-hits-czech-interior-ministry", "source": "The Record", "date": "2026-12-11 11:30:00", "desc": "The Czech Republic suspended a range of government services on Friday, including the issuance of passports, identity cards and driver\u2019s licenses, following a cyberattack on the country\u2019s Interior Ministry."}, {"title": "Researchers find novel Paragon spyware allowing unique \u2018persistent\u2019 snooping", "link": "https://therecord.media/researchers-find-novel-paragon-spyware-persistent-snooping-thailand", "source": "The Record", "date": "2026-12-10 22:01:00", "desc": "Researchers said the phone of Thai opposition politician Natthaphong Ruengpanyawut was infected with a dangerous new spyware strain."}, {"title": "Trump cyber chief nominee vows to address escalating threats, dodges questions about 2020 election", "link": "https://therecord.media/national-cyber-director-trump", "source": "The Record", "date": "2026-12-10 18:45:00", "desc": "President Donald Trump\u2019s nominee to be the next White House cyber czar offered vague plans on how to address the rise of AI-enabled hacks and restore the hollowed-out federal cyber workforce."}, {"title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities", "link": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities", "source": "CISA Advisories", "date": "2026-12-02 12:00:00", "desc": ""}, {"title": "CISA Announces Enhanced Reporting Form for Cyber Incidents", "link": "https://www.cisa.gov/news-events/news/cisa-announces-enhanced-reporting-form-cyber-incidents", "source": "CISA Advisories", "date": "2026-11-09 12:00:00", "desc": ""}, {"title": "CISA, FBI, HHS, USDA, and DOT Urge Critical Infrastructure To Strengthen Industrial Refrigeration and Cold Chain Monitoring Systems Cybersecurity", "link": "https://www.cisa.gov/news-events/news/cisa-fbi-hhs-usda-and-dot-urge-critical-infrastructure-strengthen-industrial-refrigeration-and-cold", "source": "CISA Advisories", "date": "2026-11-05 12:00:00", "desc": ""}, {"title": "CISA Kicks Off Critical Infrastructure Security and Resilience Month 2026", "link": "https://www.cisa.gov/news-events/news/cisa-kicks-critical-infrastructure-security-and-resilience-month-2026", "source": "CISA Advisories", "date": "2026-11-02 12:00:00", "desc": ""}, {"title": "CISA Unveils New Strategy to Strengthen National Cyber Defense and Critical Infrastructure Security", "link": "https://www.cisa.gov/news-events/news/cisa-unveils-new-strategy-strengthen-national-cyber-defense-and-critical-infrastructure-security", "source": "CISA Advisories", "date": "2026-10-26 12:00:00", "desc": ""}, {"title": "CISA, FBI and Partners Warn Organizations of SafePay Ransomware Actors Targeting Multiple Critical Infrastructure Sectors", "link": "https://www.cisa.gov/news-events/news/cisa-fbi-and-partners-warn-organizations-safepay-ransomware-actors-targeting-multiple-critical", "source": "CISA Advisories", "date": "2026-10-21 12:00:00", "desc": ""}, {"title": "CISA, FBI, NSA and International Partners Warn of China-based Cybersecurity Company Enabling Threat Actors to Target Multiple Critical Infrastructure Sectors Worldwide", "link": "https://www.cisa.gov/news-events/news/cisa-fbi-nsa-and-international-partners-warn-china-based-cybersecurity-company-enabling-threat", "source": "CISA Advisories", "date": "2026-10-08 12:00:00", "desc": ""}, {"title": "CISA Launches Cybersecurity Awareness Month: Securing the Next 250", "link": "https://www.cisa.gov/news-events/news/cisa-launches-cybersecurity-awareness-month-securing-next-250", "source": "CISA Advisories", "date": "2026-10-01 12:00:00", "desc": ""}, {"title": "CISA Whitepaper Charts Path to Establishing and Maturing CVE Program Quality", "link": "https://www.cisa.gov/news-events/news/cisa-whitepaper-charts-path-establishing-and-maturing-cve-program-quality", "source": "CISA Advisories", "date": "2026-09-23 12:00:00", "desc": ""}, {"title": "CISA Hosts Cyber Storm X, Nationwide Cybersecurity Exercise to Strengthen Resilience", "link": "https://www.cisa.gov/news-events/news/cisa-hosts-cyber-storm-x-nationwide-cybersecurity-exercise-strengthen-resilience", "source": "CISA Advisories", "date": "2026-09-18 12:00:00", "desc": ""}], "kev": [{"cveID": "CVE-2026-140097", "vendorProject": "Vite", "product": "Vite", "vulnerabilityName": "Vite Improper Encoding or Escaping of Output Vulnerability", "dateAdded": "2026-12-11", "shortDescription": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module identifiers. Successful exploitation can result in arbitrary code execution.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-14", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-136858", "vendorProject": "JetBrains", "product": "TeamCity", "vulnerabilityName": "JetBrains TeamCity Authorization Bypass Through User-Controlled Key Vulnerability", "dateAdded": "2026-12-10", "shortDescription": "JetBrains TeamCity On-Premises contains an authorization bypass through user-controlled key vulnerability in build-agent registration that allows an unauthenticated remote attacker to impersonate and take over an authorized build agent. Successful exploitation may allow an attacker to intercept builds, access build secrets, and tamper with build results and artifacts.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-13", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-147577", "vendorProject": "Fortinet", "product": "FortiAnalyzer and FortiManager", "vulnerabilityName": "Fortinet FortiAnalyzer and FortiManager Improper Authentication Vulnerability", "dateAdded": "2026-12-10", "shortDescription": "Fortinet FortiAnalyzer and FortiManager contain an improper authentication vulnerability that allows an unauthenticated attacker to execute administrative commands on the affected device via crafted HTTP or HTTPS requests.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-13", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-0342", "vendorProject": "Palo Alto Networks", "product": "PAN-OS", "vulnerabilityName": "Palo Alto PAN-OS Improper Verification of Cryptographic Signature Vulnerability", "dateAdded": "2026-12-10", "shortDescription": "Palo Alto Networks PAN-OS contains an improper verification of cryptographic signature vulnerability in SAML authentication that allows an unauthenticated attacker to cause a denial of service or cause the affected firewall to make unauthorized requests to internal services.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-24", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-105519", "vendorProject": "Microsoft", "product": "Windows", "vulnerabilityName": "Microsoft Windows Improper Resolution of Path Equivalence Vulnerability", "dateAdded": "2026-12-10", "shortDescription": "Microsoft Windows Internet Information Services (IIS) contains an improper resolution of path equivalence vulnerability that allows an unauthenticated attacker to execute code over a network. Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-13", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-23871", "vendorProject": "Meta Platforms", "product": "WhatsApp", "vulnerabilityName": "Meta Platforms WhatsApp Improper Input Validation Vulnerability", "dateAdded": "2026-12-09", "shortDescription": "Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-23", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-52910", "vendorProject": "Linux", "product": "Kernel", "vulnerabilityName": "Linux Kernel BPF Reuseport Race Condition Vulnerability", "dateAdded": "2026-12-09", "shortDescription": "Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate privileges and potentially obtain root-level execution.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-12", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-142748", "vendorProject": "Microsoft", "product": ".NET Framework", "vulnerabilityName": "Microsoft .NET Framework Code Injection Vulnerability", "dateAdded": "2026-12-09", "shortDescription": "Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-12", "knownRansomwareCampaignUse": "Known"}, {"cveID": "CVE-2026-145717", "vendorProject": "F5", "product": "BIG-IP APM", "vulnerabilityName": "F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection') Vulnerability", "dateAdded": "2026-12-09", "shortDescription": "F5 BIG-IP Access Policy Manager (APM) contains an improper neutralization of directives in dynamically evaluated code vulnerability when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured. An unauthenticated remote attacker can send crafted requests that cause the Traffic Management Microkernel (TMM) to execute attacker-supplied code.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-12", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-144435", "vendorProject": "F5", "product": "AI Guardrails and Red Team", "vulnerabilityName": "F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability", "dateAdded": "2026-12-09", "shortDescription": "F5 AI Guardrails and F5 AI Red Team contains a server-side request forgery vulnerability. When configured with the non-default CAI_MODERATOR_ALLOW_WORKFLOW_PRIVATE_URL setting enabled, an authenticated attacker with high-level administrative access may cause the affected system to send HTTP requests to services on the local network.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-23", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-131530", "vendorProject": "Cisco", "product": "Secure Email Gateway", "vulnerabilityName": "Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability", "dateAdded": "2026-12-09", "shortDescription": "Cisco AsyncOS Software for Cisco Secure Email Gateway contains an improper neutralization of directives in dynamically evaluated code vulnerability in the Anti-Spam engine's email-header parsing logic. An unauthenticated remote attacker can send a crafted email containing arbitrary code in certain SMTP headers, which may result in root-level command execution on the underlying operating system.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-12", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-145693", "vendorProject": "Microsoft", "product": "Exchange Server", "vulnerabilityName": "Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability", "dateAdded": "2026-12-07", "shortDescription": "Microsoft Exchange Server contains an improper neutralization of input during web page generation vulnerability in Outlook on the web. An unauthenticated attacker can send a specially crafted email that, when viewed by a user in OWA, can execute attacker-controlled script in the user's session, allowing the attacker to read or send mail as that user.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-10", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-139934", "vendorProject": "Microsoft", "product": "Azure API Management (APIM)", "vulnerabilityName": "Microsoft Azure API Management Incorrect Authorization Vulnerability", "dateAdded": "2026-12-04", "shortDescription": "Microsoft Azure API Management contains an incorrect authorization vulnerability that allows an unauthenticated remote attacker to send specially crafted requests to affected APIM Classic instances and perform unauthorized administrative operations, including secrets-management operations.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-07", "knownRansomwareCampaignUse": "Unknown"}, {"cveID": "CVE-2026-80325", "vendorProject": "Ping Identity", "product": "PingIDM", "vulnerabilityName": "Ping Identity PingIDM Incorrect Permission Assignment for Critical Resource Vulnerability", "dateAdded": "2026-12-04", "shortDescription": "Ping Identity PingIDM contains an incorrect permission assignment for critical resource vulnerability that allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. This could allow a user to gain unauthorized control over the application.", "requiredAction": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA\u2019s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA\u2019s \u201cForensics Triage Requirements\u201d (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.", "dueDate": "2026-12-07", "knownRansomwareCampaignUse": "Unknown"}], "nvd": [{"id": "CVE-2026-145892", "published": "2026-12-07T15:22:41.770", "score": 9.3, "desc": "A security vulnerability has been detected in D-Link DCS-6501LH 3.03.02. This affects the function ValidateAuthorizationHeader of the component RTSP Server. Such manipulation of the argument Username leads to stack-based buffer overflow. The attack may be launched remotely. The exploit has been disclosed publicly and m"}, {"id": "CVE-2026-146677", "published": "2026-12-07T16:18:20.150", "score": 8.5, "desc": "In JetBrains YouTrack before 2026.3.21046, improper authorization in user merging allowed privilege escalation to system administrator"}, {"id": "CVE-2026-137830", "published": "2026-12-08T12:18:55.500", "score": 9.3, "desc": "HEOS (AIOS-6) firmware before 3.139.175 exposes a firmware update interface that does not require authentication. An unauthenticated attacker with network access to the device can upload a firmware package without any password, PIN, pairing step or other credential."}, {"id": "CVE-2026-143944", "published": "2026-12-08T12:18:57.673", "score": 9.3, "desc": "HEOS (AIOS-6) firmware before 3.139.175 does not verify the authenticity of the root filesystem contained in firmware update packages. An unauthenticated attacker with network access to the device can install a modified firmware package and execute arbitrary code as root, persistently."}, {"id": "CVE-2026-147360", "published": "2026-12-08T22:19:37.217", "score": 8.6, "desc": "A vulnerability has been found in Edimax BR-6208AC 1.03/1.32. Impacted is the function formDNSProxyrules of the file /goform/formDNSProxyrules of the component POST Request Handler. The manipulation of the argument url1 leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has"}, {"id": "CVE-2026-148486", "published": "2026-12-09T09:18:18.583", "score": 9.3, "desc": "The CI-T10 Auto-Tracking PTZ Conferencing Camera developed by AREC has an Initialization of a Resource with an Insecure Default vulnerability. An unauthenticated remote attacker can read and modify system settings, and reboot the system."}, {"id": "CVE-2026-147791", "published": "2026-12-09T15:18:43.860", "score": 9.3, "desc": "OpenL Studio before 7.0.0 contains an expression language injection vulnerability in TableEditorDispatcher that allows unauthenticated remote attackers to execute arbitrary code by sending a request to a path containing /tableEditor/ under /faces/pages/public/. The dispatcher matches any request URI containing /tableEd"}, {"id": "CVE-2026-147792", "published": "2026-12-09T15:18:44.053", "score": 9.3, "desc": "OpenL Studio from 5.26.0 before 7.0.0 contains a code injection vulnerability in the anonymous Excel comparison endpoint that allows unauthenticated remote attackers to execute arbitrary code by uploading a crafted workbook to POST /web/public/compare/xls. To build the comparison, XlsDiff2 runs the OpenL XlsBinder over"}, {"id": "CVE-2026-149132", "published": "2026-12-09T22:17:56.793", "score": 9.3, "desc": "OmniRoute before v3.8.52 contains an OS command injection vulnerability in the ACP registry's tokenizeVersionCommand function, which allows attackers to bypass the version-probe argument restriction by using backslash-escaped sequences that fold multiple arguments into a single token. Attackers can submit a crafted ver"}, {"id": "CVE-2026-80468", "published": "2026-12-10T13:17:57.210", "score": 9.8, "desc": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in Talentsoft Yaz\u0131l\u0131m e-BAP allows SQL Injection.\n\nThis issue affects e-BAP: before 49555."}, {"id": "CVE-2026-149307", "published": "2026-12-10T15:18:22.267", "score": 9.3, "desc": "A vulnerability was found in D-Link DIR-868L 2.01b05/2.03b01/2.05/2.05WW/2.05b01. This issue affects some unknown processing of the file /etc/scripts/mydlink/MYDLINKMAIL.php of the component E-Mail Settings Handler. The manipulation of the argument config.smtp_email_from_email_addr results in os command injection. The "}, {"id": "CVE-2026-149437", "published": "2026-12-10T15:18:32.310", "score": 9.4, "desc": "SiYuan before 3.9.0 contains a stored cross-site scripting vulnerability that allows attackers to inject markup through an unencoded database field identifier in calendar HTML attributes. Attackers can deliver a crafted .sy.zip import whose field identifier executes script when the calendar view renders, achieving code"}, {"id": "CVE-2026-149309", "published": "2026-12-10T16:17:41.587", "score": 9.3, "desc": "A vulnerability was determined in D-Link DIR-868L 2.03b01. Impacted is the function SetMACFilters2 of the component HNAP. This manipulation of the argument MacAddress causes os command injection. It is possible to initiate the attack remotely. The exploit has been publicly disclosed and may be utilized."}, {"id": "CVE-2026-127238", "published": "2026-12-10T19:20:10.243", "score": 9.8, "desc": "SolarWinds Web Help Desk was found to be affected by a broken access control vulnerability that may allow an authenticated user to escalate privileges to that of an administrator."}, {"id": "CVE-2026-28333", "published": "2026-12-10T19:21:49.640", "score": 9.9, "desc": "SolarWinds Web Help Desk was found to be affected by a remote code execution vulnerability when an injected malicious payload is processed by the application. User authentication is required."}, {"id": "CVE-2026-139933", "published": "2026-12-10T22:20:31.810", "score": 9.1, "desc": "Improper verification of cryptographic signature in Microsoft Teams SDK allows an unauthorized attacker to perform spoofing over a network."}, {"id": "CVE-2026-149991", "published": "2026-12-11T00:17:21.887", "score": 9.3, "desc": "Ocelot through 25.0.3 contains an incorrect comparison vulnerability in IPSecurityPolicy.Security that allows unauthenticated remote attackers to bypass route IPBlockedList restrictions by connecting over dual-stack listeners. Kestrel reports blocked IPv4 clients as IPv4-mapped IPv6 addresses that fail string compariso"}, {"id": "CVE-2026-144346", "published": "2026-12-11T09:17:43.283", "score": 9.8, "desc": "The JetAppointment (jet-appointments-booking) plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.5.3 via deserialization of untrusted input in the appointment booking submission. The public booking-form endpoint is reachable without authentication (it is served to unauthe"}, {"id": "CVE-2026-150314", "published": "2026-12-11T20:18:21.603", "score": 9.4, "desc": "Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted clients, incus-user local users, or OCI image authors to execute code as host root by injecting environment variables into the privileged container start helper. Attackers can set PATH through environment.* keys or image Env to poin"}, {"id": "CVE-2026-150320", "published": "2026-12-11T20:18:24.633", "score": 9.4, "desc": "Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted project users to read and write host devices by opening device nodes through the root file transfer helper. Attackers can import images or backups containing block or character device nodes, then use file pull or push to access host"}]};
+
+var FEEDS = [
+  {name:"The Hacker News", rss:"https://feeds.feedburner.com/TheHackersNews", home:"https://thehackernews.com/", blurb:"Breaking hacking news, vulnerabilities and malware campaigns."},
+  {name:"BleepingComputer", rss:"https://www.bleepingcomputer.com/feed/", home:"https://www.bleepingcomputer.com/", blurb:"Ransomware, breaches and practical removal / recovery guidance."},
+  {name:"Krebs on Security", rss:"https://krebsonsecurity.com/feed/", home:"https://krebsonsecurity.com/", blurb:"Deep investigative reporting on cybercrime and fraud."},
+  {name:"SecurityWeek", rss:"https://www.securityweek.com/feed/", home:"https://www.securityweek.com/", blurb:"Enterprise security news, research and industry analysis."},
+  {name:"Dark Reading", rss:"https://www.darkreading.com/rss.xml", home:"https://www.darkreading.com/", blurb:"Threat research and defender-focused reporting."},
+  {name:"The Record", rss:"https://therecord.media/feed", home:"https://therecord.media/", blurb:"Cyber policy, espionage and state-backed operations."},
+  {name:"CISA Advisories", rss:"https://www.cisa.gov/news.xml", home:"https://www.cisa.gov/news-events/cybersecurity-advisories", blurb:"Official US government alerts and advisories."}
+];
+
+var CATEGORIES = [
+  {id:"all", label:"All"},
+  {id:"ransomware", label:"Ransomware", keys:["ransomware","ransom","extortion","lockbit","qilin","blacksuit"]},
+  {id:"breach", label:"Breaches", keys:["breach","leak","exposed","stolen data","data theft","compromised"]},
+  {id:"vulnerability", label:"Vulnerabilities", keys:["vulnerabilit","flaw","cve-","zero-day","0-day","patch","exploit"]},
+  {id:"phishing", label:"Phishing & scams", keys:["phishing","scam","fraud","spoof","social engineering","impersonat"]},
+  {id:"malware", label:"Malware", keys:["malware","trojan","backdoor","botnet","spyware","infostealer","loader"]},
+  {id:"ai", label:"AI threats", keys:[" ai ","artificial intelligence","llm","deepfake","chatgpt","agent"]},
+  {id:"policy", label:"Policy & law", keys:["indict","arrest","seiz","court","sanction","regulation","law enforcement","takedown","dismantle"]}
+];
+
+var TIPS = {
+  ransomware:"Ransomware gangs get in through unpatched software, stolen passwords and phishing. Keep backups that ransomware can't reach (offline or versioned cloud), turn on MFA everywhere, and patch internet-facing software fast.",
+  breach:"When a company you use is breached, your email and password may be for sale. Use a unique password per site (a password manager makes this easy), enable MFA, and watch for phishing that references the breach.",
+  vulnerability:"A flaw being exploited means attackers may already have a working attack. Update the named software today — turn on automatic updates so you're covered next time without thinking about it.",
+  phishing:"Phishing is still the #1 way in. Slow down on urgent requests, check the sender's real address, never sign in via a link in a message, and verify money requests through a second channel.",
+  malware:"Malware usually arrives via downloads, attachments or fake updates. Only install software from official sources, keep your OS and browser updated, and leave built-in antivirus / endpoint protection on.",
+  ai:"AI makes scams more convincing — flawless phishing, cloned voices, deepfake video. Agree a family code word for urgent money requests, and verify surprising requests out-of-band.",
+  policy:"Takedowns and arrests disrupt gangs, but affiliates regroup quickly. Treat enforcement news as a reminder to patch and back up, not as a sign the threat is gone.",
+  other:"Stay ahead of the basics: automatic updates on, unique passwords with MFA, offline backups, and a healthy pause before clicking anything urgent or unexpected."
+};
+
+var CHECKLIST = [
+  ["Automatic updates on","Phone, computer, browser and router — most exploited flaws already have a fix available."],
+  ["MFA on email & banking","Authenticator app or security key beats SMS. Your email resets everything else — protect it first."],
+  ["Unique passwords","A password manager + one strong passphrase. One breach should never unlock other accounts."],
+  ["Backups ransomware can't reach","Offline drive or versioned cloud backup, tested once. This is your ransomware insurance."],
+  ["Pause before you click","Urgent, unexpected, or asking for money/codes? Verify through a separate channel first."],
+  ["Router & smart devices updated","Default passwords changed, firmware current. Home gadgets are a favourite way in."]
+];
+
+var PLAYBOOKS = [
+  ["🛡️","Patch like it matters","CISA's exploited list is the attacker's to-do list. When software you use appears there, update the same day — that's the single highest-value habit in security."],
+  ["🎣","Spot the phish","Urgency + authority + a link or attachment is the classic recipe. Go to the site yourself instead of following the message's link."],
+  ["🔐","Passwords & MFA","Credential stuffing turns one site's breach into your bank login. Unique passwords plus MFA stop it cold."],
+  ["💾","Back up, then relax","Ransomware only works if your data is hostage. An offline or versioned backup turns a catastrophe into an inconvenience."],
+  ["📱","Lock down the phone","Screen lock, biometrics, app updates, and only official app stores. Your phone is your bank, email and ID in one slab."],
+  ["👨‍👩‍👧","Protect the household","Share a family code word for AI voice scams, and set up MFA and updates for parents and kids — attackers pick the softest target."]
+];
+
+var state = { articles: [], kev: [], nvd: [], cat: "all", query: "", source: "", shown: 12, live: false };
+
+function esc(s){ return String(s||"").replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function categorize(a){
+  var text = (" " + a.title + " " + a.desc + " ").toLowerCase();
+  for (var i=1;i<CATEGORIES.length;i++){
+    var keys = CATEGORIES[i].keys;
+    for (var j=0;j<keys.length;j++){ if (text.indexOf(keys[j]) !== -1) return CATEGORIES[i].id; }
+  }
+  return "other";
+}
+function catLabel(id){
+  for (var i=0;i<CATEGORIES.length;i++) if (CATEGORIES[i].id===id) return CATEGORIES[i].label;
+  return "Security news";
+}
+function timeAgo(dateStr){
+  var t = Date.parse(dateStr); if (isNaN(t)) return "";
+  var mins = Math.max(1, Math.round((Date.now()-t)/60000));
+  if (mins < 60) return mins + "m ago";
+  var hrs = Math.round(mins/60); if (hrs < 48) return hrs + "h ago";
+  return Math.round(hrs/24) + "d ago";
+}
+function fmtDate(dateStr){
+  var t = Date.parse(dateStr); if (isNaN(t)) return esc(dateStr);
+  return new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+}
+function sortArticles(list){
+  return list.slice().sort(function(a,b){ return (Date.parse(b.date)||0) - (Date.parse(a.date)||0); });
+}
+
+function renderPulse(){
+  var rans = state.articles.filter(function(a){return a.cat==="ransomware";}).length;
+  var crit = state.nvd.length;
+  var stats = [
+    [state.articles.length, "Stories tracked", false],
+    [FEEDS.length, "News sources", false],
+    [SNAPSHOT.kev_count.toLocaleString(), "Known exploited flaws (CISA)", true],
+    [crit, "Critical CVEs this week", true],
+    [rans, "Ransomware stories", false]
+  ];
+  document.getElementById("pulse").innerHTML = stats.map(function(s){
+    return '<div class="stat'+(s[2]?" hot":"")+'"><b>'+esc(s[0])+'</b><span>'+esc(s[1])+'</span></div>';
+  }).join("");
+}
+
+function metaLine(a){
+  return '<div class="meta"><span class="badge '+a.cat+'">'+esc(catLabel(a.cat))+'</span><span>'+esc(a.source)+'</span><span>·</span><span>'+esc(timeAgo(a.date) || fmtDate(a.date))+'</span></div>';
+}
+
+function renderTop(){
+  var list = sortArticles(state.articles);
+  if (!list.length) return;
+  var lead = list[0];
+  document.getElementById("leadCard").innerHTML =
+    metaLine(lead) +
+    '<h3><a href="'+esc(safeUrl(lead.link))+'" target="_blank" rel="noopener">'+esc(lead.title)+'</a></h3>' +
+    '<p class="dek">'+esc(lead.desc)+'</p>' +
+    '<div class="meaning"><b>What this means for you:</b> '+esc(TIPS[lead.cat]||TIPS.other)+'</div>' +
+    '<p style="margin:16px 0 0"><a class="read" href="'+esc(safeUrl(lead.link))+'" target="_blank" rel="noopener">Read the full report at '+esc(lead.source)+' →</a></p>';
+  document.getElementById("topList").innerHTML = list.slice(1,5).map(function(a){
+    return '<article class="card story">'+metaLine(a)+'<h3><a href="'+esc(safeUrl(a.link))+'" target="_blank" rel="noopener">'+esc(a.title)+'</a></h3><p>'+esc(a.desc)+'</p></article>';
+  }).join("");
+  var tick = list.slice(0,14).map(function(a){
+    return '<span>'+esc(a.title)+'</span>';
+  }).join("");
+  document.getElementById("tickerTrack").innerHTML = tick + tick;
+}
+
+function filtered(){
+  return sortArticles(state.articles).filter(function(a){
+    if (state.cat!=="all" && a.cat!==state.cat) return false;
+    if (state.source && a.source!==state.source) return false;
+    if (state.query && (a.title+" "+a.desc+" "+a.source).toLowerCase().indexOf(state.query)===-1) return false;
+    return true;
+  });
+}
+
+function renderWire(){
+  var list = filtered();
+  var box = document.getElementById("wireList");
+  if (!list.length){
+    box.innerHTML = '<div class="card empty">No stories match that filter yet. Try a different category or search.</div>';
+  } else {
+    box.innerHTML = list.slice(0,state.shown).map(function(a){
+      return '<article class="card wire-item">'+metaLine(a)+
+        '<h3><a href="'+esc(safeUrl(a.link))+'" target="_blank" rel="noopener">'+esc(a.title)+'</a></h3>'+
+        '<p>'+esc(a.desc)+'</p>'+
+        '<details class="tip"><summary>What this means for you</summary><div>'+esc(TIPS[a.cat]||TIPS.other)+'</div></details>'+
+        '<div class="foot"><span class="meta">'+esc(fmtDate(a.date))+'</span><a class="read" href="'+esc(safeUrl(a.link))+'" target="_blank" rel="noopener">Read at '+esc(a.source)+' →</a></div></article>';
+    }).join("");
+  }
+  var btn = document.getElementById("moreBtn");
+  btn.style.display = list.length > state.shown ? "" : "none";
+  btn.textContent = "Show more stories (" + (list.length - state.shown) + " remaining)";
+}
+
+function renderKev(){
+  document.getElementById("kevList").innerHTML = state.kev.slice(0,10).map(function(v){
+    var rans = v.knownRansomwareCampaignUse === "Known";
+    return '<article class="card kev"><div class="meta"><span class="badge ransomware">Actively exploited</span>'+
+      (rans?'<span class="badge ransomware">Ransomware use known</span>':'')+
+      '<span class="mono">'+esc(v.cveID)+'</span></div>'+
+      '<h3>'+esc(v.vendorProject)+' '+esc(v.product)+' — '+esc(v.vulnerabilityName)+'</h3>'+
+      '<p>'+esc(v.shortDescription)+'</p>'+
+      '<div class="facts"><span>Added <b>'+esc(fmtDate(v.dateAdded))+'</b></span><span>Patch by <b>'+esc(fmtDate(v.dueDate))+'</b></span></div>'+
+      '<details class="tip"><summary>Required action</summary><div>'+esc(v.requiredAction)+'</div></details></article>';
+  }).join("");
+}
+
+function renderNvd(){
+  var list = state.nvd.slice().sort(function(a,b){return (b.score||0)-(a.score||0);}).slice(0,10);
+  document.getElementById("cveList").innerHTML = list.map(function(c){
+    return '<div class="cve"><div class="score">'+(c.score?Number(c.score).toFixed(1):"—")+'<small>CVSS</small></div>'+
+      '<div><h3><a href="https://nvd.nist.gov/vuln/detail/'+esc(c.id)+'" target="_blank" rel="noopener" class="mono">'+esc(c.id)+'</a></h3><p>'+esc(c.desc)+'</p></div>'+
+      '<time>'+esc(fmtDate(c.published))+'</time></div>';
+  }).join("") || '<div class="empty">No critical CVEs loaded.</div>';
+}
+
+function renderStatic(){
+  document.getElementById("catChips").innerHTML = CATEGORIES.map(function(c){
+    return '<button type="button" class="chip" data-cat="'+c.id+'" aria-pressed="'+(c.id==="all")+'">'+esc(c.label)+'</button>';
+  }).join("");
+  var sel = document.getElementById("sourceSel");
+  FEEDS.forEach(function(f){ var o=document.createElement("option"); o.value=f.name; o.textContent=f.name; sel.appendChild(o); });
+
+  document.getElementById("checkList").innerHTML = CHECKLIST.map(function(item,i){
+    return '<label class="check-item"><input type="checkbox" data-check="'+i+'"><span><b>'+esc(item[0])+'</b><span>'+esc(item[1])+'</span></span></label>';
+  }).join("");
+  document.getElementById("playbooks").innerHTML = PLAYBOOKS.map(function(p){
+    return '<article class="card playbook"><div class="ico" aria-hidden="true">'+p[0]+'</div><h3>'+esc(p[1])+'</h3><p>'+esc(p[2])+'</p></article>';
+  }).join("");
+
+  var cards = FEEDS.map(function(f){
+    return '<article class="card source"><h3><a href="'+esc(f.home)+'" target="_blank" rel="noopener">'+esc(f.name)+'</a></h3><p>'+esc(f.blurb)+'</p><span class="via">RSS · '+esc(f.rss)+'</span></article>';
+  });
+  cards.push('<article class="card source"><h3><a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA KEV Catalog</a></h3><p>The authoritative list of vulnerabilities confirmed exploited in the wild, with patch deadlines. Catalog '+esc(SNAPSHOT.kev_catalog)+' · '+SNAPSHOT.kev_count.toLocaleString()+' entries.</p><span class="via">JSON · cisa.gov known_exploited_vulnerabilities.json</span></article>');
+  cards.push('<article class="card source"><h3><a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noopener">NVD API 2.0</a></h3><p>National Vulnerability Database — every CVE with CVSS severity scores, queried live for this week\'s critical flaws. No key required.</p><span class="via">API · services.nvd.nist.gov/rest/json/cves/2.0</span></article>');
+  cards.push('<article class="card source"><h3>How the live refresh works</h3><p>News RSS is read through the free rss2json reader (browsers can\'t fetch most RSS directly); the NVD API allows direct browser calls. No accounts, no keys, no tracking — and if anything fails, the dated snapshot below stays on screen.</p><span class="via">Snapshot baked in: '+esc(fmtDate(SNAPSHOT.as_of))+'</span></article>');
+  document.getElementById("sourceCards").innerHTML = cards.join("");
+}
+
+function setStatus(live, msg){
+  document.getElementById("statusDot").className = "dot" + (live ? " live" : "");
+  document.getElementById("statusText").textContent = msg;
+}
+function renderAll(){ renderPulse(); renderTop(); renderWire(); renderKev(); renderNvd(); }
+
+function loadSnapshot(){
+  state.articles = SNAPSHOT.articles.map(function(a){ a.cat = categorize(a); return a; });
+  state.kev = SNAPSHOT.kev;
+  state.nvd = SNAPSHOT.nvd;
+  renderAll();
+  setStatus(false, "Snapshot from " + fmtDate(SNAPSHOT.as_of) + " — refreshing live feeds…");
+}
+
+function stripHtml(s){
+  var text = String(s || "").replace(/<script[\s\S]*?<\/script>/gi," ").replace(/<style[\s\S]*?<\/style>/gi," ").replace(/<[^>]*>/g," ");
+  var entities = {"&amp;":"&","&lt;":"<","&gt;":">","&quot;":'"',"&#39;":"'","&apos;":"'","&nbsp;":" ","&rsquo;":"\u2019","&lsquo;":"\u2018","&rdquo;":"\u201d","&ldquo;":"\u201c","&mdash;":"\u2014","&ndash;":"\u2013","&hellip;":"\u2026"};
+  text = text.replace(/&[a-z]+;|&#\d+;/gi, function(m){
+    if (entities[m]) return entities[m];
+    var n = m.match(/&#(\d+);/); return n ? String.fromCharCode(parseInt(n[1],10)) : " ";
+  });
+  return text.replace(/\s+/g," ").trim().slice(0,320);
+}
+function safeUrl(u){ return /^https?:\/\//i.test(u||"") ? u : "#"; }
+
+function fetchLive(){
+  var btn = document.getElementById("refreshBtn");
+  btn.disabled = true; btn.textContent = "↻ Refreshing…";
+  var jobs = FEEDS.map(function(f){
+    var url = "https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(f.rss);
+    return fetch(url).then(function(r){ return r.json(); }).then(function(d){
+      if (!d.items) return [];
+      return d.items.slice(0,12).map(function(it){
+        return { title:(it.title||"").trim(), link:it.link||"", source:f.name,
+                 date:(it.pubDate||"").replace(" ","T"), desc:stripHtml(it.description) };
+      });
+    }).catch(function(){ return []; });
+  });
+  var end = new Date(), start = new Date(Date.now() - 7*864e5);
+  var iso = function(d){ return d.toISOString().slice(0,19) + ".000"; };
+  var nvdJob = fetch("https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate="+iso(start)+"&pubEndDate="+iso(end)+"&cvssV3Severity=CRITICAL&resultsPerPage=30")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      return (d.vulnerabilities||[]).map(function(v){
+        var c = v.cve, score = null, m = c.metrics || {};
+        for (var k in m){ if (m[k] && m[k][0] && m[k][0].cvssData){ score = m[k][0].cvssData.baseScore; break; } }
+        var desc = "";
+        (c.descriptions||[]).forEach(function(x){ if (x.lang==="en") desc = x.value; });
+        return { id:c.id, published:c.published, score:score, desc:desc.slice(0,320) };
+      });
+    }).catch(function(){ return null; });
+
+  Promise.all(jobs.concat([nvdJob])).then(function(results){
+    var nvd = results.pop();
+    var articles = [];
+    results.forEach(function(list){ articles = articles.concat(list); });
+    var gotNews = articles.length >= 10;
+    if (gotNews){
+      articles.forEach(function(a){ a.cat = categorize(a); });
+      state.articles = articles;
+    }
+    if (nvd && nvd.length) state.nvd = nvd;
+    state.live = gotNews;
+    renderAll();
+    var now = new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+    if (gotNews) setStatus(true, "Live · updated " + now + " from " + FEEDS.length + " sources + NVD");
+    else setStatus(false, "Live feeds unreachable — showing snapshot from " + fmtDate(SNAPSHOT.as_of));
+  }).catch(function(){
+    setStatus(false, "Live feeds unreachable — showing snapshot from " + fmtDate(SNAPSHOT.as_of));
+  }).then(function(){
+    btn.disabled = false; btn.textContent = "↻ Refresh live feeds";
+  });
+}
+
+/* Events */
+document.getElementById("refreshBtn").addEventListener("click", fetchLive);
+document.getElementById("catChips").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-cat]"); if (!btn) return;
+  state.cat = btn.getAttribute("data-cat"); state.shown = 12;
+  Array.prototype.forEach.call(this.children, function(c){ c.setAttribute("aria-pressed", c===btn ? "true" : "false"); });
+  renderWire();
+});
+document.getElementById("searchBox").addEventListener("input", function(){
+  state.query = this.value.trim().toLowerCase(); state.shown = 12; renderWire();
+});
+document.getElementById("sourceSel").addEventListener("change", function(){
+  state.source = this.value; state.shown = 12; renderWire();
+});
+document.getElementById("moreBtn").addEventListener("click", function(){
+  state.shown += 12; renderWire();
+});
+document.getElementById("checkList").addEventListener("change", function(){
+  var boxes = this.querySelectorAll("input[type=checkbox]");
+  var done = 0;
+  boxes.forEach(function(b){ b.closest(".check-item").classList.toggle("done", b.checked); if (b.checked) done++; });
+  document.getElementById("checkBar").style.width = (done/boxes.length*100) + "%";
+  document.getElementById("checkSummary").textContent =
+    done === boxes.length ? "All six closed — you're harder to hack than most. 🎉" :
+    done + " of " + boxes.length + " confirmed. " + (done ? "Keep going." : "Tick each one off as you confirm it.");
+});
+
+document.getElementById("todayLine").textContent =
+  new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"}) + " · Cybersecurity news & vulnerability watch";
+renderStatic();
+loadSnapshot();
+fetchLive();
+</script>
+</body>
+</html>
