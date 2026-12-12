@@ -1,0 +1,239 @@
+/* ARTEM OS — motion layer. Loaded after system/portfolio/card styles.
+   Keeps the existing dark cyan/violet identity; adds ambient depth,
+   entrances, scroll reveals, and pointer-reactive polish. */
+
+/* ---------- Ambient background ---------- */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  background:
+    radial-gradient(560px 380px at 12% -6%, rgba(112, 245, 229, .13), transparent 65%),
+    radial-gradient(640px 440px at 92% 8%, rgba(180, 162, 255, .11), transparent 65%),
+    radial-gradient(720px 520px at 55% 115%, rgba(112, 245, 229, .07), transparent 65%);
+  animation: ambient-drift 26s ease-in-out infinite alternate;
+}
+body::after {
+  background-image:
+    linear-gradient(rgba(112, 245, 229, .035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(112, 245, 229, .035) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, black 30%, transparent 100%);
+}
+@keyframes ambient-drift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(1); }
+  to   { transform: translate3d(1.5%, 1.5%, 0) scale(1.06); }
+}
+.topbar, .workspace, .card-shell { position: relative; z-index: 1; }
+
+/* ---------- Status dot pulse ---------- */
+.status-dot { animation: dot-pulse 2.2s ease-in-out infinite; }
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 6px rgba(112, 245, 229, .55); }
+  50%      { box-shadow: 0 0 16px rgba(112, 245, 229, .95); }
+}
+
+/* ---------- Hero entrance ---------- */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-content > * { animation: rise-in .8s cubic-bezier(.22, .8, .3, 1) both; }
+.hero-content > *:nth-child(2) { animation-delay: .08s; }
+.hero-content > *:nth-child(3) { animation-delay: .16s; }
+.hero-content > *:nth-child(4) { animation-delay: .24s; }
+.hero-content > *:nth-child(5) { animation-delay: .32s; }
+.identity-console { animation: rise-in .9s .2s cubic-bezier(.22, .8, .3, 1) both; }
+
+/* Gradient shimmer on the surname */
+.hero h1 span, .identity-heading h1 {
+  background: linear-gradient(100deg, var(--text) 20%, var(--accent) 45%, var(--violet) 60%, var(--text) 85%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: name-shimmer 7s ease-in-out infinite;
+}
+@keyframes name-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+
+/* Typing cursor after the role line (JS types the text) */
+.hero-role::after {
+  content: "▍";
+  margin-left: .15em;
+  color: var(--accent);
+  animation: cursor-blink 1.05s steps(1) infinite;
+}
+@keyframes cursor-blink { 50% { opacity: 0; } }
+
+/* ---------- Identity console motion ---------- */
+.identity-orbit { animation: orbit-spin 22s linear infinite; }
+.identity-orbit--inner { animation-duration: 14s; animation-direction: reverse; }
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+.identity-monogram {
+  text-shadow: 0 0 22px rgba(112, 245, 229, .55);
+  animation: monogram-breathe 4.5s ease-in-out infinite;
+}
+@keyframes monogram-breathe {
+  0%, 100% { text-shadow: 0 0 14px rgba(112, 245, 229, .4); }
+  50%      { text-shadow: 0 0 30px rgba(112, 245, 229, .8); }
+}
+.identity-trace { animation: trace-scan 5s ease-in-out infinite; }
+.identity-trace--bottom { animation-delay: 2.5s; }
+@keyframes trace-scan {
+  0%, 100% { opacity: .25; }
+  50%      { opacity: 1; }
+}
+
+/* ---------- Scroll reveal (JS adds .inview) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.22, .8, .3, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+.reveal.inview { opacity: 1; transform: none; }
+
+/* ---------- Buttons ---------- */
+.button {
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--transition), background-color var(--transition),
+              color var(--transition), transform .18s ease, box-shadow .25s ease;
+}
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(112, 245, 229, .14);
+}
+.button:active { transform: translateY(0); }
+.button--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .6s ease;
+}
+.button--primary:hover::after { transform: translateX(120%); }
+
+/* ---------- Nav / rail links ---------- */
+.rail nav a, .rail-card { transition: color var(--transition), transform .18s ease; }
+.rail nav a:hover, .rail-card:hover { transform: translateX(4px); }
+
+/* ---------- Project & skill cards ---------- */
+.project-card, .skill-card, .education-panel, .contact-panel, .experience-entry {
+  transition: transform .25s ease, border-color .25s ease, box-shadow .3s ease;
+}
+.project-card:hover, .skill-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .45), 0 0 0 1px rgba(112, 245, 229, .25),
+              0 10px 34px rgba(112, 245, 229, .10);
+}
+.project-preview { position: relative; overflow: hidden; }
+.project-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(112, 245, 229, .22) 50%, transparent 65%);
+  transform: translateX(-130%);
+  transition: transform .7s ease;
+}
+.project-card:hover .project-preview::after { transform: translateX(130%); }
+.project-preview span { transition: transform .35s ease, letter-spacing .35s ease; }
+.project-card:hover .project-preview span { transform: scale(1.12); letter-spacing: .22em; }
+.tags li { transition: border-color var(--transition), color var(--transition), transform .18s ease; }
+.tags li:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+
+/* Pointer glow that follows the cursor across cards (JS sets --mx/--my) */
+.project-card, .identity-card { position: relative; }
+.project-card::before, .identity-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%),
+              rgba(112, 245, 229, .12), transparent 65%);
+}
+.project-card:hover::before, .identity-card:hover::before { opacity: 1; }
+
+/* ---------- Metrics ---------- */
+.overview-metrics > div { transition: transform .25s ease; }
+.overview-metrics > div:hover { transform: translateY(-3px); }
+.overview-metrics strong {
+  background: linear-gradient(100deg, var(--accent), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- Contact card page ---------- */
+.identity-card {
+  animation: rise-in .85s cubic-bezier(.22, .8, .3, 1) both;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.identity-avatar { position: relative; }
+.identity-avatar::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+  border: 1px dashed rgba(112, 245, 229, .45);
+  animation: orbit-spin 16s linear infinite;
+}
+.card-actions > *, .card-utilities > * {
+  animation: rise-in .7s cubic-bezier(.22, .8, .3, 1) both;
+}
+.card-actions > *:nth-child(1) { animation-delay: .15s; }
+.card-actions > *:nth-child(2) { animation-delay: .23s; }
+.card-actions > *:nth-child(3) { animation-delay: .31s; }
+.card-actions > *:nth-child(4) { animation-delay: .39s; }
+.card-utilities > *:nth-child(1) { animation-delay: .47s; }
+.card-utilities > *:nth-child(2) { animation-delay: .53s; }
+.card-utilities > *:nth-child(3) { animation-delay: .59s; }
+.card-action { transition: transform .18s ease, border-color var(--transition),
+                          background-color var(--transition), color var(--transition),
+                          box-shadow .25s ease; }
+.card-action:hover { transform: translateY(-2px) scale(1.01); }
+
+/* Holographic sheen sweeping the card on load */
+.identity-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(180, 162, 255, .14) 48%,
+              rgba(112, 245, 229, .16) 52%, transparent 70%);
+  transform: translateX(-130%);
+  animation: card-sheen 1.6s .5s ease both;
+}
+@keyframes card-sheen { to { transform: translateX(130%); } }
+
+/* ---------- Dialogs ---------- */
+dialog.window[open] { animation: dialog-in .35s cubic-bezier(.22, .8, .3, 1) both; }
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Reduced motion is already handled globally in system.css; also
+   stop the ambient layer from drifting. */
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
