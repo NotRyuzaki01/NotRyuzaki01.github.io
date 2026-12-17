@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>Artem Kotliar | Software Development &amp; Cloud Computing</title>
+  <meta name="description" content="ARTEM OS is the portfolio of Artem Kotliar, a Sheridan College computer science student building software, AWS infrastructure, and multiplayer game systems.">
+  <link rel="canonical" href="https://artem-kotliar.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEM OS">
+  <meta property="og:title" content="ARTEM OS | Artem Kotliar">
+  <meta property="og:description" content="Software development, cloud infrastructure, and independent game development.">
+  <meta property="og:url" content="https://artem-kotliar.me/">
+  <meta property="og:image" content="https://artem-kotliar.me/assets/social-card.png">
+  <meta property="og:image:alt" content="ARTEM OS identity graphic for Artem Kotliar">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="./assets/system.css">
+  <link rel="stylesheet" href="./assets/portfolio.css">
+    <link rel="stylesheet" href="./assets/animations.css">
+  <script type="module" src="./assets/portfolio.js"></script>
+  <script type="module" src="./assets/contact.js"></script>
+    <script type="module" src="./assets/animations.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">AK</span> <span>ARTEM<span class="brand-os"> OS</span></span></a>
+      <div class="topbar-actions">
+        <span class="system-status"><span class="status-dot" aria-hidden="true"></span> System online</span>
+        <button class="palette-trigger" type="button" data-open-palette aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Commands <kbd data-shortcut>Ctrl K</kbd></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="rail">
+      <nav aria-label="Portfolio sections">
+        <p class="eyebrow rail-label">Workspace</p>
+        <a href="#overview" aria-current="location"><span aria-hidden="true">⌂</span> Overview</a>
+        <a href="#projects"><span aria-hidden="true">▤</span> Projects</a>
+        <a href="#experience"><span aria-hidden="true">≋</span> Experience</a>
+        <a href="#skills"><span aria-hidden="true">⌘</span> Tech stack</a>
+        <a href="#education"><span aria-hidden="true">◇</span> Education</a>
+        <a href="#contact"><span aria-hidden="true">↗</span> Contact</a>
+      </nav>
+      <a class="rail-card" href="./card/"><span aria-hidden="true">▣</span> Contact card <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <main id="main-content" tabindex="-1">
+      <section class="overview" id="overview" aria-labelledby="overview-title">
+        <div class="hero">
+          <div class="hero-content">
+            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Available May 2027 for 16-month co-op/internship</p>
+            <h1 id="overview-title">Artem <span>Kotliar</span></h1>
+            <p class="hero-role">Software development &amp; cloud computing</p>
+            <p class="hero-intro">I’m a computer science student at Sheridan College. I build backend services, AWS infrastructure, and multiplayer game systems, and I’ve worked as an AI engineering intern.</p>
+            <div class="hero-actions">
+              <a class="button button--primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
+              <a class="button" href="./assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Resume <span aria-hidden="true">↓</span></a>
+              <a class="button button--quiet" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="identity-console" aria-hidden="true">
+            <div class="identity-top"><span>USER PROFILE</span></div>
+            <div class="identity-grid">
+              <div class="identity-orbit identity-orbit--outer"></div>
+              <div class="identity-orbit identity-orbit--inner"></div>
+              <div class="identity-trace identity-trace--top"></div>
+              <div class="identity-trace identity-trace--bottom"></div>
+              <span class="identity-monogram">AK</span>
+            </div>
+            <div class="identity-bottom"><span><i></i> SHERIDAN COLLEGE</span><span>CLOUD COMPUTING</span></div>
+          </div>
+        </div>
+
+        <div class="overview-metrics">
+          <div><strong>1M+</strong><span>Visits on my published Roblox game</span></div>
+          <div><strong>250+</strong><span>Students reached through peer mentoring</span></div>
+          <div><strong>25+</strong><span>Campus outreach events coordinated</span></div>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="projects" aria-labelledby="projects-title">
+        <header class="section-heading">
+          <span class="eyebrow">Project directory</span>
+          <h2 id="projects-title">Selected projects</h2>
+          <p>Applications, infrastructure, and multiplayer systems I’ve built.</p>
+        </header>
+        <div class="filter-bar" data-filters role="group" aria-label="Filter projects" hidden>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All projects</button>
+          <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; full-stack</button>
+          <button class="chip" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
+          <button class="chip" type="button" data-filter="games" aria-pressed="false">Games</button>
+          <button class="chip" type="button" data-filter="java" aria-pressed="false">Java</button>
+        </div>
+        <div class="directory-grid">
+          <article class="project-card" data-project="web">
+            <div class="project-preview" data-art="news" aria-hidden="true"><span>NEWS</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Cybersecurity</span>
+              <h3>CyberAware</h3>
+              <p>A live cybersecurity news outlet aggregating headlines from seven security feeds, with critical CVEs and plain-language guidance on staying safe.</p>
+              <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>RSS</li><li>NVD API</li><li>GitHub Pages</li></ul>
+              <div class="project-actions">
+                <a class="text-action" href="/cyberaware/">Visit CyberAware <span aria-hidden="true">↗</span></a>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <ul>
+                      <li>Pulls live headlines in the browser from The Hacker News, BleepingComputer, Krebs on Security, SecurityWeek, Dark Reading, The Record, and CISA Advisories.</li>
+                      <li>Surfaces critical, actively exploited vulnerabilities from the NVD API with patch-first guidance.</li>
+                      <li>Ships as a single static file on GitHub Pages, with a snapshot fallback if a feed is unreachable.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="ai">
+            <div class="project-preview" data-art="ai" aria-hidden="true"><span>ML</span></div>
+            <div class="project-body">
+              <span class="eyebrow">AI &amp; full-stack</span>
+              <h3>WasteWise</h3>
+              <p>Grocery tracking with AI receipt scanning, inventory management, and expiration reminders.</p>
+              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PyTorch</li><li>Firebase</li></ul>
+              <div class="project-actions">
+                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: WasteWise">Open project <span aria-hidden="true">↗</span></button>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <ul>
+                      <li>Built a REST backend and React frontend for managing grocery inventory and expiration dates.</li>
+                      <li>Integrated Firebase authentication, Firestore, and analytics dashboards.</li>
+                      <li>Trained a custom item-scanning model with PyTorch and TorchVision.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="games">
+            <div class="project-preview" data-art="game" aria-hidden="true"><span>PLAY</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Game development</span>
+              <h3>Published Roblox game</h3>
+              <p>Independently developed, published, and monetized a multiplayer Roblox game that reached over one million visits.</p>
+              <ul class="tags" aria-label="Technologies"><li>Luau</li><li>Roblox Studio</li><li>Multiplayer</li></ul>
+              <div class="project-actions">
+                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: Published Roblox game">Open project <span aria-hidden="true">↗</span></button>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <ul>
+                      <li>Designed gameplay and built persistent progression for returning players.</li>
+                      <li>Continue to maintain and update the game after launch.</li>
+                      <li>Generated approximately CAD $4,000 in revenue.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="cloud">
+            <div class="project-preview" data-art="cloud" aria-hidden="true"><span>API</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Serverless cloud</span>
+              <h3>CampusReserve</h3>
+              <p>A serverless reservation API for campus equipment, built with API Gateway, Lambda, and DynamoDB.</p>
+              <ul class="tags" aria-label="Technologies"><li>AWS</li><li>Python</li><li>CloudFormation</li><li>Lambda</li><li>DynamoDB</li></ul>
+              <div class="project-actions">
+                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: CampusReserve">Open project <span aria-hidden="true">↗</span></button>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <ul>
+                      <li>Collaborated on a serverless CRUD API to manage campus equipment reservations without dedicated servers.</li>
+                      <li>Defined infrastructure in CloudFormation for repeatable deployment.</li>
+                      <li>Implemented request validation and CloudWatch logging.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="cloud">
+            <div class="project-preview" data-art="cloud" aria-hidden="true"><span>VPC</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Cloud infrastructure</span>
+              <h3>AWS Cloud Message Board</h3>
+              <p>A PHP and Apache message board on Amazon EC2 with private message storage in S3.</p>
+              <ul class="tags" aria-label="Technologies"><li>AWS EC2</li><li>S3</li><li>IAM</li><li>VPC</li><li>PHP</li></ul>
+              <div class="project-actions">
+                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: AWS Cloud Message Board">Open project <span aria-hidden="true">↗</span></button>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <ul>
+                      <li>Deployed EC2 in a custom VPC with public subnet routing and security groups.</li>
+                      <li>Configured IAM access from EC2 to private S3 message storage.</li>
+                      <li>Set up S3 CORS for browser-based announcements.</li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-project="games java">
+            <div class="project-preview" data-art="plugin" aria-hidden="true"><span>SDK</span></div>
+            <div class="project-body">
+              <span class="eyebrow">Java &amp; server plugins</span>
+              <h3>Minecraft Plugin Suite</h3>
+              <p>Java server plugins for multiplayer features like teleportation, starter kits, and scoring.</p>
+              <ul class="tags" aria-label="Technologies"><li>Java</li><li>Spigot API</li><li>Game systems</li></ul>
+              <div class="project-actions">
+                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: Minecraft Plugin Suite">Open project <span aria-hidden="true">↗</span></button>
+                <details class="project-fallback" data-project-details>
+                  <summary>Project details</summary>
+                  <div data-project-content>
+                    <p>Built and published plugins for teleportation, saved home locations, starter kits, scoring, and random teleportation.</p>
+                    <ul>
+                      <li><a href="https://github.com/NotRyuzaki01/TeleportPlugin">TeleportPlugin</a></li>
+                      <li><a href="https://github.com/NotRyuzaki01/SimpleSetHome">SimpleSetHome</a></li>
+                      <li><a href="https://github.com/NotRyuzaki01/StarterPackLite">StarterPackLite</a></li>
+                    </ul>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="workspace-section" id="experience" aria-labelledby="experience-title">
+        <header class="section-heading">
+          <span class="eyebrow">Experience log</span>
+          <h2 id="experience-title">Experience</h2>
+        </header>
+        <div class="experience-list">
+          <details class="experience-entry" open>
+            <summary>
+              <span class="experience-title"><strong>AI Engineer Intern</strong><span>Resso</span></span>
+              <span class="experience-date"><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-08">Aug 2026</time></span>
+            </summary>
+            <div class="entry-body">
+              <ul>
+                <li>Collaborated with teammates on an AI-powered interview practice platform, contributing to discussions on product functionality and user needs.</li>
+                <li>Participated in AI engineering workflows and team discussions to explore technical challenges and potential solutions.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="experience-entry">
+            <summary>
+              <span class="experience-title"><strong>Peer Mentor</strong><span>Sheridan College</span></span>
+              <span class="experience-date"><time datetime="2025-08">Aug 2025</time> – Present</span>
+            </summary>
+            <div class="entry-body">
+              <ul>
+                <li>Coordinated 25+ campus outreach events, contributing to a 45% increase in participation across 250+ students.</li>
+                <li>Helped new students navigate the academic transition through one-on-one guidance.</li>
+              </ul>
+            </div>
+          </details>
+          <details class="experience-entry">
+            <summary>
+              <span class="experience-title"><strong>Solo Roblox Developer</strong><span>Independent Game Development</span></span>
+              <span class="experience-date">Active</span>
+            </summary>
+            <div class="entry-body">
+              <ul>
+                <li>Independently developed and published a multiplayer Roblox game that surpassed 1 million visits and generated approximately C$4,000 in revenue.</li>
+                <li>Maintain gameplay updates and persistent player progression systems in Luau to support the live game.</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="skills" aria-labelledby="skills-title">
+        <header class="section-heading">
+          <span class="eyebrow">Tech stack</span>
+          <h2 id="skills-title">Technical skills</h2>
+          <p>Explore the languages, frameworks, and tools behind my work.</p>
+        </header>
+        <div class="filter-bar" data-filters role="group" aria-label="Filter technical skills" hidden>
+          <button class="chip" type="button" data-filter="all" aria-pressed="true">All skills</button>
+          <button class="chip" type="button" data-filter="languages" aria-pressed="false">Languages</button>
+          <button class="chip" type="button" data-filter="backend" aria-pressed="false">Application development</button>
+          <button class="chip" type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; infrastructure</button>
+          <button class="chip" type="button" data-filter="databases" aria-pressed="false">Databases</button>
+          <button class="chip" type="button" data-filter="tools" aria-pressed="false">Development tools</button>
+        </div>
+        <div class="skills-grid">
+          <details class="skill-card" data-skill="languages">
+            <summary><span class="eyebrow">Languages</span><strong>C# &amp; C++</strong></summary>
+            <p>C# for .NET application development, alongside C++ and object-oriented programming.</p>
+          </details>
+          <details class="skill-card" data-skill="languages">
+            <summary><span class="eyebrow">Languages</span><strong>Python</strong></summary>
+            <p>REST backend development, machine learning with PyTorch, and CI coursework.</p>
+          </details>
+          <details class="skill-card" data-skill="languages">
+            <summary><span class="eyebrow">Languages</span><strong>Java</strong></summary>
+            <p>Minecraft multiplayer server plugins and voice-chat permissions integration.</p>
+          </details>
+          <details class="skill-card" data-skill="languages">
+            <summary><span class="eyebrow">Languages</span><strong>JavaScript, TypeScript &amp; PHP</strong></summary>
+            <p>JavaScript in virtualization labs, TypeScript in WasteWise, and PHP in the AWS message board.</p>
+          </details>
+          <details class="skill-card" data-skill="languages">
+            <summary><span class="eyebrow">Languages</span><strong>Lua / Luau</strong></summary>
+            <p>Multiplayer gameplay and persistent player progression in Roblox.</p>
+          </details>
+          <details class="skill-card" data-skill="backend">
+            <summary><span class="eyebrow">Application development</span><strong>.NET &amp; ASP.NET Core MVC</strong></summary>
+            <p>C# application development using the model–view–controller pattern.</p>
+          </details>
+          <details class="skill-card" data-skill="backend">
+            <summary><span class="eyebrow">Application development</span><strong>FastAPI &amp; REST APIs</strong></summary>
+            <p>Python backend features and REST endpoints for the WasteWise client.</p>
+          </details>
+          <details class="skill-card" data-skill="backend">
+            <summary><span class="eyebrow">Application development</span><strong>React</strong></summary>
+            <p>WasteWise frontend for inventory, expiration reminders, and analytics.</p>
+          </details>
+          <details class="skill-card" data-skill="backend">
+            <summary><span class="eyebrow">Application development</span><strong>Entity Framework Core</strong></summary>
+            <p>Object-relational mapping for .NET applications.</p>
+          </details>
+          <details class="skill-card" data-skill="cloud">
+            <summary><span class="eyebrow">Cloud &amp; infrastructure</span><strong>AWS</strong></summary>
+            <p>EC2, S3, IAM, and VPC for the cloud message board; Lambda, API Gateway, DynamoDB, and CloudFormation for CampusReserve.</p>
+          </details>
+          <details class="skill-card" data-skill="cloud">
+            <summary><span class="eyebrow">Cloud &amp; infrastructure</span><strong>Docker &amp; Kubernetes</strong></summary>
+            <p>Docker for virtualization labs and Kubernetes for container orchestration.</p>
+          </details>
+          <details class="skill-card" data-skill="databases">
+            <summary><span class="eyebrow">Databases</span><strong>SQL &amp; SQLite</strong></summary>
+            <p>Relational data and queries, including embedded storage with SQLite.</p>
+          </details>
+          <details class="skill-card" data-skill="databases">
+            <summary><span class="eyebrow">Databases</span><strong>DynamoDB &amp; Firebase Firestore</strong></summary>
+            <p>DynamoDB for CampusReserve reservations and Firebase Firestore for WasteWise document storage.</p>
+          </details>
+          <details class="skill-card" data-skill="tools">
+            <summary><span class="eyebrow">Development tools</span><strong>Git, GitHub &amp; GitHub Actions</strong></summary>
+            <p>Version control, public repositories, and automated build and test workflows.</p>
+          </details>
+          <details class="skill-card" data-skill="tools">
+            <summary><span class="eyebrow">Development tools</span><strong>Linux &amp; Roblox Studio</strong></summary>
+            <p>Linux for development and infrastructure work, and Roblox Studio for building and publishing games.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="workspace-section" id="education" aria-labelledby="education-title">
+        <header class="section-heading">
+          <span class="eyebrow">Academic record</span>
+          <h2 id="education-title">Education</h2>
+        </header>
+        <article class="education-panel">
+          <div>
+            <p class="eyebrow">Sheridan College · Oakville, Ontario</p>
+            <h3>Honours Bachelor of Computer Science</h3>
+            <p>Cloud Computing specialization</p>
+            <p class="education-coursework">Program curriculum covers virtualization, cloud infrastructure, and distributed computing. <a href="https://www.sheridancollege.ca/programs/bachelor-computer-science">View Sheridan’s curriculum</a>.</p>
+          </div>
+          <dl>
+            <div><dt>Enrollment</dt><dd><time datetime="2024-09">Sep 2024</time> – Present</dd></div>
+            <div><dt>Expected graduation</dt><dd><time datetime="2029-04">Apr 2029</time></dd></div>
+            <div><dt>GPA</dt><dd>3.92/4.00</dd></div>
+            <div><dt>Program</dt><dd>Co-op · Available May 2027 for 16-month internship</dd></div>
+          </dl>
+        </article>
+      </section>
+
+      <section class="workspace-section" id="contact" aria-labelledby="contact-title" data-contact>
+        <header class="section-heading">
+          <p class="eyebrow">Communication</p>
+          <h2 id="contact-title">Contact terminal</h2>
+          <p>Get in touch about internships, co-op opportunities, or projects.</p>
+        </header>
+        <div class="contact-panel">
+          <div class="contact-email">
+            <div>
+              <p class="eyebrow">Email</p>
+              <a href="mailto:artem.kotliar.work@gmail.com">artem.kotliar.work@gmail.com</a>
+            </div>
+            <button class="button" type="button" data-copy="artem.kotliar.work@gmail.com" hidden>Copy email</button>
+          </div>
+          <div class="contact-links">
+            <a class="button" href="https://www.linkedin.com/in/artem-kotliar">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a class="button" href="https://github.com/NotRyuzaki01">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="button" href="./assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Resume <span aria-hidden="true">↓</span></a>
+            <a class="button button--primary" href="./card/">Digital contact card <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="feedback" data-feedback role="status"></p>
+        </div>
+      </section>
+
+      <footer class="workspace-footer">
+        <span>© 2026 Artem Kotliar</span>
+        <a href="#overview">Back to overview <span aria-hidden="true">↑</span></a>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="window project-window" id="project-window" aria-labelledby="project-window-title">
+    <div class="window-bar">
+      <p class="eyebrow">Project directory</p>
+      <div class="window-controls">
+        <button class="button" type="button" data-expand-window aria-pressed="false">Expand</button>
+        <button class="button" type="button" data-close-dialog autofocus>Close</button>
+      </div>
+    </div>
+    <div class="window-body">
+      <h2 id="project-window-title"></h2>
+      <div data-window-content></div>
+    </div>
+  </dialog>
+
+  <dialog class="window command-window" id="command-palette" aria-labelledby="command-title">
+    <div class="window-bar">
+      <h2 id="command-title">Commands</h2>
+      <button class="button" type="button" data-close-dialog>Close <kbd>Esc</kbd></button>
+    </div>
+    <div class="window-body">
+      <label class="eyebrow" for="command-search">Find a destination</label>
+      <input id="command-search" data-command-search type="search" placeholder="Search commands" autocomplete="off" autofocus>
+      <nav class="command-list" aria-label="Command destinations">
+        <a data-command href="#overview">System overview</a>
+        <a data-command href="#projects">Project directory</a>
+        <a data-command href="#experience">Experience log</a>
+        <a data-command href="#skills">Tech stack</a>
+        <a data-command href="#education">Education</a>
+        <a data-command href="#contact">Contact terminal</a>
+        <a data-command href="./assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Download resume</a>
+        <a data-command href="./card/">Open digital contact card</a>
+      </nav>
+      <p data-command-empty hidden role="status">No matching commands.</p>
+    </div>
+  </dialog>
+</body>
+</html>

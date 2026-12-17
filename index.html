@@ -1,453 +1,389 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b10">
-  <title>Artem Kotliar | Software Development &amp; Cloud Computing</title>
-  <meta name="description" content="ARTEM OS is the portfolio of Artem Kotliar, a Sheridan College computer science student building software, AWS infrastructure, and multiplayer game systems.">
-  <link rel="canonical" href="https://artem-kotliar.me/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="ARTEM OS">
-  <meta property="og:title" content="ARTEM OS | Artem Kotliar">
-  <meta property="og:description" content="Software development, cloud infrastructure, and independent game development.">
-  <meta property="og:url" content="https://artem-kotliar.me/">
-  <meta property="og:image" content="https://artem-kotliar.me/assets/social-card.png">
-  <meta property="og:image:alt" content="ARTEM OS identity graphic for Artem Kotliar">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="./assets/mark.png" type="image/png">
-  <link rel="stylesheet" href="./assets/system.css">
-  <link rel="stylesheet" href="./assets/portfolio.css">
-    <link rel="stylesheet" href="./assets/animations.css">
-  <script type="module" src="./assets/portfolio.js"></script>
-  <script type="module" src="./assets/contact.js"></script>
-    <script type="module" src="./assets/animations.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>Artem Kotliar — Cloud, Software &amp; Systems That Ship</title>
+<meta name="description" content="Artem Kotliar — third-year Computer Science (cloud computing co-op) at Sheridan College, 3.92 GPA, graduating April 2029. Seeking a 16-month internship from May 2027.">
+<link rel="canonical" href="https://artem-kotliar.me/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Artem Kotliar">
+<meta property="og:title" content="Artem Kotliar — Cloud, Software &amp; Systems That Ship">
+<meta property="og:description" content="Sheridan CS, cloud computing co-op. Seeking a 16-month internship from May 2027.">
+<meta property="og:url" content="https://artem-kotliar.me/">
+<meta property="og:image" content="https://artem-kotliar.me/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./assets/mark.png" type="image/png">
+<style>
+@font-face{font-family:"Space Grotesk";src:url("./assets/space-grotesk-latin.woff2") format("woff2");font-weight:300 700;font-display:swap}
+:root{--bg:#080b10;--panel:#0d1219;--panel2:#101722;--ink:#eef4f6;--muted:#9fb0ba;--cyan:#70f5e5;--violet:#b4a2ff;--line:rgba(180,220,225,.14);--radius:22px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--cyan);color:#04231f}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(720px 460px at 12% -6%,rgba(112,245,229,.13),transparent 60%),radial-gradient(760px 520px at 92% 12%,rgba(180,162,255,.13),transparent 60%)}
+.grid-bg{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;background-image:linear-gradient(rgba(160,210,215,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(160,210,215,.045) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(8,11,16,.72);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;letter-spacing:.14em;text-decoration:none}
+.brand b{color:var(--cyan)}
+.nav nav{display:flex;gap:26px}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.92rem}
+.nav nav a:hover{color:var(--cyan)}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;border:1px solid var(--cyan);color:#04231f;background:var(--cyan);font-weight:700;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(112,245,229,.28)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--violet);box-shadow:0 10px 34px rgba(180,162,255,.22)}
+main{position:relative;z-index:1}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 70px}
+.eyebrow{color:var(--cyan);letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+.hero h1{font-size:clamp(2.9rem,8.4vw,6.6rem);line-height:.98;letter-spacing:-.02em;margin:22px 0 8px;max-width:12ch}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--muted);max-width:62ch;margin:18px 0 34px}
+.hero .sub strong{color:var(--ink)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.stat .n{font-size:1.9rem;font-weight:700;color:var(--cyan)}
+.stat .l{color:var(--muted);font-size:.88rem}
+section{padding:110px 0}
+.kicker{color:var(--violet);letter-spacing:.28em;text-transform:uppercase;font-size:.76rem;font-weight:700}
+h2{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.08;letter-spacing:-.015em;margin:14px 0 18px}
+h2 em{font-style:normal;color:var(--cyan)}
+.lede{color:var(--muted);max-width:66ch;margin-bottom:44px}
+.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.about-card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .3s,border-color .3s}
+.about-card:hover{transform:translateY(-4px);border-color:rgba(112,245,229,.45)}
+.about-card .num{color:var(--cyan);font-weight:700;letter-spacing:.2em;font-size:.8rem}
+.about-card h3{font-size:1.3rem;margin:10px 0 8px}
+.about-card p{color:var(--muted)}
+.about-card mark{background:rgba(112,245,229,.16);color:var(--ink);padding:0 5px;border-radius:5px}
+.proj{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;align-items:center;background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:26px;padding:30px;margin-bottom:22px;overflow:hidden}
+.proj:nth-child(even){grid-template-columns:1fr 1.15fr}
+.proj:nth-child(even) .visual{order:2}
+.visual{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:250px;position:relative;background:#0a0f16}
+.visual img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
+.mock{position:absolute;inset:0;padding:22px;font-family:ui-monospace,Menlo,monospace;font-size:.82rem;color:#bfe9e2;background:radial-gradient(420px 260px at 20% 0%,rgba(112,245,229,.14),transparent),radial-gradient(420px 260px at 90% 100%,rgba(180,162,255,.16),transparent),#0a0f16}
+.mock .bar{display:flex;gap:6px;margin-bottom:16px}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#26313d}
+.mock .bar i:first-child{background:var(--cyan)}
+.mock .row{padding:7px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:rgba(255,255,255,.02)}
+.mock .row b{color:var(--cyan)}
+.mock .row span{color:var(--muted)}
+.proj .tag{color:var(--violet);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700}
+.proj h3{font-size:1.8rem;margin:8px 0}
+.proj p{color:var(--muted);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--muted)}
+.proj a.link{color:var(--cyan);font-weight:700;text-decoration:none}
+.proj a.link:hover{text-decoration:underline}
+.more{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.more a{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .3s,border-color .3s}
+.more a:hover{transform:translateY(-4px);border-color:rgba(180,162,255,.5)}
+.more .idx{color:var(--muted);font-size:.85rem}
+.more h3{margin:6px 0 6px;font-size:1.25rem}
+.more p{color:var(--muted)}
+.skills-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+.globe-box{position:relative;background:radial-gradient(460px 460px at 50% 50%,rgba(112,245,229,.07),transparent 65%),var(--panel);border:1px solid var(--line);border-radius:26px;padding:10px}
+#globe{width:100%;aspect-ratio:1;display:block;touch-action:pan-y;cursor:grab}
+#globe:active{cursor:grabbing}
+.globe-hint{text-align:center;color:var(--muted);font-size:.88rem;padding:4px 0 12px}
+.legend{display:flex;flex-direction:column;gap:10px}
+.legend button{text-align:left;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:16px;padding:14px 18px;font:inherit;cursor:pointer;transition:border-color .25s,background .25s}
+.legend button:hover,.legend button.active{border-color:var(--cyan);background:var(--panel2)}
+.legend button b{display:block}
+.legend button span{color:var(--muted);font-size:.9rem}
+.xp{display:flex;flex-direction:column}
+.job{display:grid;grid-template-columns:210px 1fr;gap:26px;padding:28px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job .when{color:var(--cyan);font-weight:700}
+.job h3{font-size:1.35rem}
+.job .where{color:var(--violet);margin-bottom:8px}
+.job p,.job li{color:var(--muted)}
+.job ul{padding-left:18px}
+.contact{text-align:center;padding:130px 0}
+.contact h2{font-size:clamp(2.4rem,6vw,4.4rem)}
+.contact p{color:var(--muted);max-width:56ch;margin:0 auto 36px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem;position:relative;z-index:1}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot a{color:var(--muted);text-decoration:none;margin-left:18px}
+.foot a:hover{color:var(--cyan)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+.hero .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .rise:nth-child(2){animation-delay:.1s}.hero .rise:nth-child(3){animation-delay:.2s}.hero .rise:nth-child(4){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@media(max-width:860px){
+ .nav nav{display:none}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .about-grid,.more,.skills-layout{grid-template-columns:1fr}
+ .proj,.proj:nth-child(even){grid-template-columns:1fr}
+ .proj:nth-child(even) .visual{order:0}
+ .visual{min-height:210px}
+ .job{grid-template-columns:1fr;gap:6px}
+ section{padding:76px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true">AK</span> <span>ARTEM<span class="brand-os"> OS</span></span></a>
-      <div class="topbar-actions">
-        <span class="system-status"><span class="status-dot" aria-hidden="true"></span> System online</span>
-        <button class="palette-trigger" type="button" data-open-palette aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Commands <kbd data-shortcut>Ctrl K</kbd></button>
-      </div>
+<div class="glow" aria-hidden="true"></div>
+<div class="grid-bg" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">ARTEM<b>.</b>KOTLIAR</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn ghost" href="./assets/resume.pdf">Resume</a>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow rise">Artem Kotliar · Sheridan College · Cloud Computing Co-op</p>
+    <h1 class="rise">Systems that ship. <span class="grad">Cloud that holds.</span></h1>
+    <p class="sub rise">I'm a third-year Computer Science student at Sheridan (3.92 GPA) building software, AWS infrastructure, and games people actually play. <strong>Seeking a 16-month internship from May 2027</strong> — graduating April 2029.</p>
+    <div class="cta rise">
+      <a class="btn" href="#projects">See the work</a>
+      <a class="btn ghost" href="./assets/resume.pdf">Resume (PDF)</a>
+      <a class="btn ghost" href="https://github.com/NotRyuzaki01">GitHub</a>
     </div>
-  </header>
-
-  <div class="workspace">
-    <aside class="rail">
-      <nav aria-label="Portfolio sections">
-        <p class="eyebrow rail-label">Workspace</p>
-        <a href="#overview" aria-current="location"><span aria-hidden="true">⌂</span> Overview</a>
-        <a href="#projects"><span aria-hidden="true">▤</span> Projects</a>
-        <a href="#experience"><span aria-hidden="true">≋</span> Experience</a>
-        <a href="#skills"><span aria-hidden="true">⌘</span> Tech stack</a>
-        <a href="#education"><span aria-hidden="true">◇</span> Education</a>
-        <a href="#contact"><span aria-hidden="true">↗</span> Contact</a>
-      </nav>
-      <a class="rail-card" href="./card/"><span aria-hidden="true">▣</span> Contact card <span aria-hidden="true">↗</span></a>
-    </aside>
-
-    <main id="main-content" tabindex="-1">
-      <section class="overview" id="overview" aria-labelledby="overview-title">
-        <div class="hero">
-          <div class="hero-content">
-            <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> Available May 2027 for 16-month co-op/internship</p>
-            <h1 id="overview-title">Artem <span>Kotliar</span></h1>
-            <p class="hero-role">Software development &amp; cloud computing</p>
-            <p class="hero-intro">I’m a computer science student at Sheridan College. I build backend services, AWS infrastructure, and multiplayer game systems, and I’ve worked as an AI engineering intern.</p>
-            <div class="hero-actions">
-              <a class="button button--primary" href="#projects">Explore projects <span aria-hidden="true">↘</span></a>
-              <a class="button" href="./assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Resume <span aria-hidden="true">↓</span></a>
-              <a class="button button--quiet" href="#contact">Contact <span aria-hidden="true">↗</span></a>
-            </div>
-          </div>
-          <div class="identity-console" aria-hidden="true">
-            <div class="identity-top"><span>USER PROFILE</span></div>
-            <div class="identity-grid">
-              <div class="identity-orbit identity-orbit--outer"></div>
-              <div class="identity-orbit identity-orbit--inner"></div>
-              <div class="identity-trace identity-trace--top"></div>
-              <div class="identity-trace identity-trace--bottom"></div>
-              <span class="identity-monogram">AK</span>
-            </div>
-            <div class="identity-bottom"><span><i></i> SHERIDAN COLLEGE</span><span>CLOUD COMPUTING</span></div>
-          </div>
-        </div>
-
-        <div class="overview-metrics">
-          <div><strong>1M+</strong><span>Visits on my published Roblox game</span></div>
-          <div><strong>250+</strong><span>Students reached through peer mentoring</span></div>
-          <div><strong>25+</strong><span>Campus outreach events coordinated</span></div>
-        </div>
-      </section>
-
-      <section class="workspace-section" id="projects" aria-labelledby="projects-title">
-        <header class="section-heading">
-          <span class="eyebrow">Project directory</span>
-          <h2 id="projects-title">Selected projects</h2>
-          <p>Applications, infrastructure, and multiplayer systems I’ve built.</p>
-        </header>
-        <div class="filter-bar" data-filters role="group" aria-label="Filter projects" hidden>
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All projects</button>
-          <button class="chip" type="button" data-filter="ai" aria-pressed="false">AI &amp; full-stack</button>
-          <button class="chip" type="button" data-filter="cloud" aria-pressed="false">Cloud</button>
-          <button class="chip" type="button" data-filter="games" aria-pressed="false">Games</button>
-          <button class="chip" type="button" data-filter="java" aria-pressed="false">Java</button>
-        </div>
-        <div class="directory-grid">
-          <article class="project-card" data-project="web">
-            <div class="project-preview" data-art="news" aria-hidden="true"><span>NEWS</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Cybersecurity</span>
-              <h3>CyberAware</h3>
-              <p>A live cybersecurity news outlet aggregating headlines from seven security feeds, with critical CVEs and plain-language guidance on staying safe.</p>
-              <ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>RSS</li><li>NVD API</li><li>GitHub Pages</li></ul>
-              <div class="project-actions">
-                <a class="text-action" href="/cyberaware/">Visit CyberAware <span aria-hidden="true">↗</span></a>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <ul>
-                      <li>Pulls live headlines in the browser from The Hacker News, BleepingComputer, Krebs on Security, SecurityWeek, Dark Reading, The Record, and CISA Advisories.</li>
-                      <li>Surfaces critical, actively exploited vulnerabilities from the NVD API with patch-first guidance.</li>
-                      <li>Ships as a single static file on GitHub Pages, with a snapshot fallback if a feed is unreachable.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="ai">
-            <div class="project-preview" data-art="ai" aria-hidden="true"><span>ML</span></div>
-            <div class="project-body">
-              <span class="eyebrow">AI &amp; full-stack</span>
-              <h3>WasteWise</h3>
-              <p>Grocery tracking with AI receipt scanning, inventory management, and expiration reminders.</p>
-              <ul class="tags" aria-label="Technologies"><li>Python</li><li>FastAPI</li><li>React</li><li>TypeScript</li><li>PyTorch</li><li>Firebase</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: WasteWise">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <ul>
-                      <li>Built a REST backend and React frontend for managing grocery inventory and expiration dates.</li>
-                      <li>Integrated Firebase authentication, Firestore, and analytics dashboards.</li>
-                      <li>Trained a custom item-scanning model with PyTorch and TorchVision.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="games">
-            <div class="project-preview" data-art="game" aria-hidden="true"><span>PLAY</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Game development</span>
-              <h3>Published Roblox game</h3>
-              <p>Independently developed, published, and monetized a multiplayer Roblox game that reached over one million visits.</p>
-              <ul class="tags" aria-label="Technologies"><li>Luau</li><li>Roblox Studio</li><li>Multiplayer</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: Published Roblox game">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <ul>
-                      <li>Designed gameplay and built persistent progression for returning players.</li>
-                      <li>Continue to maintain and update the game after launch.</li>
-                      <li>Generated approximately CAD $4,000 in revenue.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="cloud">
-            <div class="project-preview" data-art="cloud" aria-hidden="true"><span>API</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Serverless cloud</span>
-              <h3>CampusReserve</h3>
-              <p>A serverless reservation API for campus equipment, built with API Gateway, Lambda, and DynamoDB.</p>
-              <ul class="tags" aria-label="Technologies"><li>AWS</li><li>Python</li><li>CloudFormation</li><li>Lambda</li><li>DynamoDB</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: CampusReserve">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <ul>
-                      <li>Collaborated on a serverless CRUD API to manage campus equipment reservations without dedicated servers.</li>
-                      <li>Defined infrastructure in CloudFormation for repeatable deployment.</li>
-                      <li>Implemented request validation and CloudWatch logging.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="cloud">
-            <div class="project-preview" data-art="cloud" aria-hidden="true"><span>VPC</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Cloud infrastructure</span>
-              <h3>AWS Cloud Message Board</h3>
-              <p>A PHP and Apache message board on Amazon EC2 with private message storage in S3.</p>
-              <ul class="tags" aria-label="Technologies"><li>AWS EC2</li><li>S3</li><li>IAM</li><li>VPC</li><li>PHP</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: AWS Cloud Message Board">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <ul>
-                      <li>Deployed EC2 in a custom VPC with public subnet routing and security groups.</li>
-                      <li>Configured IAM access from EC2 to private S3 message storage.</li>
-                      <li>Set up S3 CORS for browser-based announcements.</li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-          <article class="project-card" data-project="games java">
-            <div class="project-preview" data-art="plugin" aria-hidden="true"><span>SDK</span></div>
-            <div class="project-body">
-              <span class="eyebrow">Java &amp; server plugins</span>
-              <h3>Minecraft Plugin Suite</h3>
-              <p>Java server plugins for multiplayer features like teleportation, starter kits, and scoring.</p>
-              <ul class="tags" aria-label="Technologies"><li>Java</li><li>Spigot API</li><li>Game systems</li></ul>
-              <div class="project-actions">
-                <button class="text-action" type="button" data-project-open hidden aria-label="Open project: Minecraft Plugin Suite">Open project <span aria-hidden="true">↗</span></button>
-                <details class="project-fallback" data-project-details>
-                  <summary>Project details</summary>
-                  <div data-project-content>
-                    <p>Built and published plugins for teleportation, saved home locations, starter kits, scoring, and random teleportation.</p>
-                    <ul>
-                      <li><a href="https://github.com/NotRyuzaki01/TeleportPlugin">TeleportPlugin</a></li>
-                      <li><a href="https://github.com/NotRyuzaki01/SimpleSetHome">SimpleSetHome</a></li>
-                      <li><a href="https://github.com/NotRyuzaki01/StarterPackLite">StarterPackLite</a></li>
-                    </ul>
-                  </div>
-                </details>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <section class="workspace-section" id="experience" aria-labelledby="experience-title">
-        <header class="section-heading">
-          <span class="eyebrow">Experience log</span>
-          <h2 id="experience-title">Experience</h2>
-        </header>
-        <div class="experience-list">
-          <details class="experience-entry" open>
-            <summary>
-              <span class="experience-title"><strong>AI Engineer Intern</strong><span>Resso</span></span>
-              <span class="experience-date"><time datetime="2026-04">Apr 2026</time> – <time datetime="2026-08">Aug 2026</time></span>
-            </summary>
-            <div class="entry-body">
-              <ul>
-                <li>Collaborated with teammates on an AI-powered interview practice platform, contributing to discussions on product functionality and user needs.</li>
-                <li>Participated in AI engineering workflows and team discussions to explore technical challenges and potential solutions.</li>
-              </ul>
-            </div>
-          </details>
-          <details class="experience-entry">
-            <summary>
-              <span class="experience-title"><strong>Peer Mentor</strong><span>Sheridan College</span></span>
-              <span class="experience-date"><time datetime="2025-08">Aug 2025</time> – Present</span>
-            </summary>
-            <div class="entry-body">
-              <ul>
-                <li>Coordinated 25+ campus outreach events, contributing to a 45% increase in participation across 250+ students.</li>
-                <li>Helped new students navigate the academic transition through one-on-one guidance.</li>
-              </ul>
-            </div>
-          </details>
-          <details class="experience-entry">
-            <summary>
-              <span class="experience-title"><strong>Solo Roblox Developer</strong><span>Independent Game Development</span></span>
-              <span class="experience-date">Active</span>
-            </summary>
-            <div class="entry-body">
-              <ul>
-                <li>Independently developed and published a multiplayer Roblox game that surpassed 1 million visits and generated approximately C$4,000 in revenue.</li>
-                <li>Maintain gameplay updates and persistent player progression systems in Luau to support the live game.</li>
-              </ul>
-            </div>
-          </details>
-        </div>
-      </section>
-
-      <section class="workspace-section" id="skills" aria-labelledby="skills-title">
-        <header class="section-heading">
-          <span class="eyebrow">Tech stack</span>
-          <h2 id="skills-title">Technical skills</h2>
-          <p>Explore the languages, frameworks, and tools behind my work.</p>
-        </header>
-        <div class="filter-bar" data-filters role="group" aria-label="Filter technical skills" hidden>
-          <button class="chip" type="button" data-filter="all" aria-pressed="true">All skills</button>
-          <button class="chip" type="button" data-filter="languages" aria-pressed="false">Languages</button>
-          <button class="chip" type="button" data-filter="backend" aria-pressed="false">Application development</button>
-          <button class="chip" type="button" data-filter="cloud" aria-pressed="false">Cloud &amp; infrastructure</button>
-          <button class="chip" type="button" data-filter="databases" aria-pressed="false">Databases</button>
-          <button class="chip" type="button" data-filter="tools" aria-pressed="false">Development tools</button>
-        </div>
-        <div class="skills-grid">
-          <details class="skill-card" data-skill="languages">
-            <summary><span class="eyebrow">Languages</span><strong>C# &amp; C++</strong></summary>
-            <p>C# for .NET application development, alongside C++ and object-oriented programming.</p>
-          </details>
-          <details class="skill-card" data-skill="languages">
-            <summary><span class="eyebrow">Languages</span><strong>Python</strong></summary>
-            <p>REST backend development, machine learning with PyTorch, and CI coursework.</p>
-          </details>
-          <details class="skill-card" data-skill="languages">
-            <summary><span class="eyebrow">Languages</span><strong>Java</strong></summary>
-            <p>Minecraft multiplayer server plugins and voice-chat permissions integration.</p>
-          </details>
-          <details class="skill-card" data-skill="languages">
-            <summary><span class="eyebrow">Languages</span><strong>JavaScript, TypeScript &amp; PHP</strong></summary>
-            <p>JavaScript in virtualization labs, TypeScript in WasteWise, and PHP in the AWS message board.</p>
-          </details>
-          <details class="skill-card" data-skill="languages">
-            <summary><span class="eyebrow">Languages</span><strong>Lua / Luau</strong></summary>
-            <p>Multiplayer gameplay and persistent player progression in Roblox.</p>
-          </details>
-          <details class="skill-card" data-skill="backend">
-            <summary><span class="eyebrow">Application development</span><strong>.NET &amp; ASP.NET Core MVC</strong></summary>
-            <p>C# application development using the model–view–controller pattern.</p>
-          </details>
-          <details class="skill-card" data-skill="backend">
-            <summary><span class="eyebrow">Application development</span><strong>FastAPI &amp; REST APIs</strong></summary>
-            <p>Python backend features and REST endpoints for the WasteWise client.</p>
-          </details>
-          <details class="skill-card" data-skill="backend">
-            <summary><span class="eyebrow">Application development</span><strong>React</strong></summary>
-            <p>WasteWise frontend for inventory, expiration reminders, and analytics.</p>
-          </details>
-          <details class="skill-card" data-skill="backend">
-            <summary><span class="eyebrow">Application development</span><strong>Entity Framework Core</strong></summary>
-            <p>Object-relational mapping for .NET applications.</p>
-          </details>
-          <details class="skill-card" data-skill="cloud">
-            <summary><span class="eyebrow">Cloud &amp; infrastructure</span><strong>AWS</strong></summary>
-            <p>EC2, S3, IAM, and VPC for the cloud message board; Lambda, API Gateway, DynamoDB, and CloudFormation for CampusReserve.</p>
-          </details>
-          <details class="skill-card" data-skill="cloud">
-            <summary><span class="eyebrow">Cloud &amp; infrastructure</span><strong>Docker &amp; Kubernetes</strong></summary>
-            <p>Docker for virtualization labs and Kubernetes for container orchestration.</p>
-          </details>
-          <details class="skill-card" data-skill="databases">
-            <summary><span class="eyebrow">Databases</span><strong>SQL &amp; SQLite</strong></summary>
-            <p>Relational data and queries, including embedded storage with SQLite.</p>
-          </details>
-          <details class="skill-card" data-skill="databases">
-            <summary><span class="eyebrow">Databases</span><strong>DynamoDB &amp; Firebase Firestore</strong></summary>
-            <p>DynamoDB for CampusReserve reservations and Firebase Firestore for WasteWise document storage.</p>
-          </details>
-          <details class="skill-card" data-skill="tools">
-            <summary><span class="eyebrow">Development tools</span><strong>Git, GitHub &amp; GitHub Actions</strong></summary>
-            <p>Version control, public repositories, and automated build and test workflows.</p>
-          </details>
-          <details class="skill-card" data-skill="tools">
-            <summary><span class="eyebrow">Development tools</span><strong>Linux &amp; Roblox Studio</strong></summary>
-            <p>Linux for development and infrastructure work, and Roblox Studio for building and publishing games.</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="workspace-section" id="education" aria-labelledby="education-title">
-        <header class="section-heading">
-          <span class="eyebrow">Academic record</span>
-          <h2 id="education-title">Education</h2>
-        </header>
-        <article class="education-panel">
-          <div>
-            <p class="eyebrow">Sheridan College · Oakville, Ontario</p>
-            <h3>Honours Bachelor of Computer Science</h3>
-            <p>Cloud Computing specialization</p>
-            <p class="education-coursework">Program curriculum covers virtualization, cloud infrastructure, and distributed computing. <a href="https://www.sheridancollege.ca/programs/bachelor-computer-science">View Sheridan’s curriculum</a>.</p>
-          </div>
-          <dl>
-            <div><dt>Enrollment</dt><dd><time datetime="2024-09">Sep 2024</time> – Present</dd></div>
-            <div><dt>Expected graduation</dt><dd><time datetime="2029-04">Apr 2029</time></dd></div>
-            <div><dt>GPA</dt><dd>3.92/4.00</dd></div>
-            <div><dt>Program</dt><dd>Co-op · Available May 2027 for 16-month internship</dd></div>
-          </dl>
-        </article>
-      </section>
-
-      <section class="workspace-section" id="contact" aria-labelledby="contact-title" data-contact>
-        <header class="section-heading">
-          <p class="eyebrow">Communication</p>
-          <h2 id="contact-title">Contact terminal</h2>
-          <p>Get in touch about internships, co-op opportunities, or projects.</p>
-        </header>
-        <div class="contact-panel">
-          <div class="contact-email">
-            <div>
-              <p class="eyebrow">Email</p>
-              <a href="mailto:artem.kotliar.work@gmail.com">artem.kotliar.work@gmail.com</a>
-            </div>
-            <button class="button" type="button" data-copy="artem.kotliar.work@gmail.com" hidden>Copy email</button>
-          </div>
-          <div class="contact-links">
-            <a class="button" href="https://www.linkedin.com/in/artem-kotliar">LinkedIn <span aria-hidden="true">↗</span></a>
-            <a class="button" href="https://github.com/NotRyuzaki01">GitHub <span aria-hidden="true">↗</span></a>
-            <a class="button" href="./assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Resume <span aria-hidden="true">↓</span></a>
-            <a class="button button--primary" href="./card/">Digital contact card <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="feedback" data-feedback role="status"></p>
-        </div>
-      </section>
-
-      <footer class="workspace-footer">
-        <span>© 2026 Artem Kotliar</span>
-        <a href="#overview">Back to overview <span aria-hidden="true">↑</span></a>
-      </footer>
-    </main>
+    <div class="stats">
+      <div class="stat reveal"><div class="n" data-count="3.92" data-dec="2">0</div><div class="l">Cumulative GPA / 4.0</div></div>
+      <div class="stat reveal d1"><div class="n"><span data-count="1">0</span>M+</div><div class="l">Visits on my published Roblox game</div></div>
+      <div class="stat reveal d2"><div class="n"><span data-count="250">0</span>+</div><div class="l">Students mentored as a Sheridan Peer Mentor</div></div>
+      <div class="stat reveal d3"><div class="n">May 2027</div><div class="l">Available for a 16-month internship</div></div>
+    </div>
   </div>
 
-  <dialog class="window project-window" id="project-window" aria-labelledby="project-window-title">
-    <div class="window-bar">
-      <p class="eyebrow">Project directory</p>
-      <div class="window-controls">
-        <button class="button" type="button" data-expand-window aria-pressed="false">Expand</button>
-        <button class="button" type="button" data-close-dialog autofocus>Close</button>
+  <section id="about">
+    <div class="wrap">
+      <p class="kicker reveal">About me</p>
+      <h2 class="reveal">Cloud-first, <em>builder by default.</em></h2>
+      <p class="lede reveal">Four things that explain how I work better than a skills list does.</p>
+      <div class="about-grid">
+        <article class="about-card reveal"><div class="num">01</div><h3>Why cloud</h3><p>Anyone can write code that runs on their laptop. I care about what happens after: <mark>deploys, logs, failures at 2 a.m.</mark> My cloud coursework at Sheridan turned into real systems — serverless APIs, infrastructure as code, monitoring that tells the truth.</p></article>
+        <article class="about-card reveal d1"><div class="num">02</div><h3>How I build</h3><p>Ship something real, then harden it. CyberAware runs live with fallback snapshots when feeds die. CampusReserve validates every request and logs what matters. <mark>Working and observable</mark> beats clever and fragile, every time.</p></article>
+        <article class="about-card reveal"><div class="num">03</div><h3>Proof over claims</h3><p>An AI Engineer internship at Resso, a published game with <mark>over a million visits</mark>, hackathon builds with demos you can open. Everything on this page links to something you can click, run, or read.</p></article>
+        <article class="about-card reveal d1"><div class="num">04</div><h3>Right now</h3><p>Third year of Sheridan's Honours BCompSc (cloud computing), Peer Mentor on campus, and looking for a <mark>16-month internship starting May 2027</mark> where reliability is the job — not a side quest. Graduating April 2029.</p></article>
       </div>
     </div>
-    <div class="window-body">
-      <h2 id="project-window-title"></h2>
-      <div data-window-content></div>
-    </div>
-  </dialog>
+  </section>
 
-  <dialog class="window command-window" id="command-palette" aria-labelledby="command-title">
-    <div class="window-bar">
-      <h2 id="command-title">Commands</h2>
-      <button class="button" type="button" data-close-dialog>Close <kbd>Esc</kbd></button>
+  <section id="projects">
+    <div class="wrap">
+      <p class="kicker reveal">Featured projects</p>
+      <h2 class="reveal">Built, shipped, <em>still running.</em></h2>
+      <p class="lede reveal">The short list. Each one is live, demoable, or published — no screenshots of ideas.</p>
+
+      <article class="proj reveal">
+        <div class="visual"><img src="./cyberaware/og.png" alt="CyberAware dashboard preview" loading="lazy"></div>
+        <div>
+          <p class="tag">Live site · Security</p>
+          <h3>CyberAware</h3>
+          <p>A free cybersecurity news outlet I built because keeping up shouldn't need five subscriptions. It aggregates seven security feeds plus critical CVEs from the NVD, with plain-language "what to do" guidance — no sign-ups, no paywalls.</p>
+          <div class="chips"><span>JavaScript</span><span>RSS aggregation</span><span>NVD API</span><span>GitHub Pages</span></div>
+          <a class="link" href="/cyberaware/">Open CyberAware →</a>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>POST</b> /scan-receipt <span>→ items detected</span></div><div class="row"><b>GET</b> /inventory <span>→ expiring soon: 3</span></div><div class="row"><b>POST</b> /recipes <span>→ use it before you lose it</span></div><div class="row"><span>model: PyTorch/TorchVision · vision: Gemini API</span></div></div></div>
+        <div>
+          <p class="tag">Hackathon · AI</p>
+          <h3>WasteWise</h3>
+          <p>Built at GenAI Genesis: scan a grocery receipt with AI, get a live inventory, expiration reminders, and recipes for what's about to go bad. FastAPI backend, a custom PyTorch/TorchVision model, Gemini for receipt reading, React/TypeScript front end, Firebase sync.</p>
+          <div class="chips"><span>FastAPI</span><span>PyTorch</span><span>Gemini API</span><span>React</span><span>Firebase</span></div>
+          <a class="link" href="https://devpost.com/software/wastewise-2lrzn3">See it on Devpost →</a>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>API Gateway</b> <span>→ validated request</span></div><div class="row"><b>Lambda</b> <span>Python · reservation logic</span></div><div class="row"><b>DynamoDB</b> <span>→ booking confirmed</span></div><div class="row"><span>CloudFormation deploys · CloudWatch logs</span></div></div></div>
+        <div>
+          <p class="tag">AWS · Serverless</p>
+          <h3>CampusReserve</h3>
+          <p>A serverless room-reservation API on AWS: API Gateway in front of Python Lambdas, DynamoDB data models, request validation on every call, CloudFormation for repeatable deploys, and CloudWatch logging so failures are visible instead of silent.</p>
+          <div class="chips"><span>AWS Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>CloudFormation</span><span>Python</span></div>
+          <a class="link" href="https://github.com/NotRyuzaki01">Code on GitHub →</a>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>1M+</b> <span>visits and counting</span></div><div class="row"><b>~C$4,000</b> <span>earned from a game I built solo</span></div><div class="row"><span>Luau · game systems · live updates</span></div></div></div>
+        <div>
+          <p class="tag">Published game · Solo dev</p>
+          <h3>Roblox Game</h3>
+          <p>Designed, built, and shipped a Roblox game solo — game systems, monetization, and live updates for a real player base. Over a million visits taught me more about shipping to users than any assignment could.</p>
+          <div class="chips"><span>Luau</span><span>Game design</span><span>Live operations</span></div>
+          <a class="link" href="https://github.com/NotRyuzaki01">More on GitHub →</a>
+        </div>
+      </article>
+
+      <div class="more">
+        <a class="reveal" href="/cyberaware/"><span class="idx">05</span><h3>CyberAware — exploited-now list</h3><p>The "patch these first" view: actively exploited vulnerabilities with developer guidance.</p></a>
+        <a class="reveal d1" href="./card/"><span class="idx">06</span><h3>Digital card</h3><p>My contact card — one tap to save my details.</p></a>
+      </div>
     </div>
-    <div class="window-body">
-      <label class="eyebrow" for="command-search">Find a destination</label>
-      <input id="command-search" data-command-search type="search" placeholder="Search commands" autocomplete="off" autofocus>
-      <nav class="command-list" aria-label="Command destinations">
-        <a data-command href="#overview">System overview</a>
-        <a data-command href="#projects">Project directory</a>
-        <a data-command href="#experience">Experience log</a>
-        <a data-command href="#skills">Tech stack</a>
-        <a data-command href="#education">Education</a>
-        <a data-command href="#contact">Contact terminal</a>
-        <a data-command href="./assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Download resume</a>
-        <a data-command href="./card/">Open digital contact card</a>
-      </nav>
-      <p data-command-empty hidden role="status">No matching commands.</p>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <p class="kicker reveal">Core technical skills</p>
+      <h2 class="reveal">Spin the <em>globe.</em></h2>
+      <p class="lede reveal">Drag it, swipe it, or hover a group to light it up. Everything here is something I've built with, not just read about.</p>
+      <div class="skills-layout">
+        <div class="globe-box reveal">
+          <canvas id="globe" aria-label="Interactive 3D globe of Artem's skills. Drag to spin."></canvas>
+          <p class="globe-hint">Move your cursor — or swipe sideways on a phone — to spin it.</p>
+        </div>
+        <div class="legend reveal d1" id="legend"></div>
+      </div>
     </div>
-  </dialog>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="kicker reveal">Experience &amp; education</p>
+      <h2 class="reveal">Where I've <em>worked and learned.</em></h2>
+      <div class="xp">
+        <div class="job reveal">
+          <div class="when">Apr – Aug 2026</div>
+          <div><h3>AI Engineer Intern</h3><p class="where">Resso</p>
+          <p>Built on an AI interview-practice platform — translating user needs into development priorities and weighing design trade-offs with the team. My first taste of shipping AI features to real users.</p></div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Aug 2025 – Present</div>
+          <div><h3>Peer Mentor</h3><p class="where">Sheridan College</p>
+          <p>Guiding 250+ students through programs, courses, and campus life across 25+ outreach events — the communication side of engineering, practiced weekly.</p></div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Sep 2024 – Apr 2029</div>
+          <div><h3>Honours Bachelor of Computer Science — Cloud Computing</h3><p class="where">Sheridan College · Co-op · 3.92 GPA</p>
+          <p>Third year now. Between third and fourth year: a 16-month co-op placement starting May 2027, then a final year of study, graduating April 2029.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="kicker reveal">Contact</p>
+      <h2 class="reveal">Let's build something<br>that <em>stays up.</em></h2>
+      <p class="reveal">I'm looking for a 16-month internship from May 2027 in cloud, software, or data. The fastest way to reach me is email — I actually answer it.</p>
+      <div class="cta reveal" style="justify-content:center">
+        <a class="btn" href="mailto:artem.kotliar.work@gmail.com">artem.kotliar.work@gmail.com</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/artem-kotliar">LinkedIn</a>
+        <a class="btn ghost" href="./assets/resume.pdf">Resume</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <span>© Artem Kotliar · Oakville / Toronto, ON</span>
+    <span><a href="https://github.com/NotRyuzaki01">GitHub</a><a href="https://www.linkedin.com/in/artem-kotliar">LinkedIn</a><a href="/cyberaware/">CyberAware</a><a href="./card/">Card</a></span>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Scroll reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+/* Count-up */
+function count(el){
+  var target=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||"0",10),t0=null;
+  if(reduced){el.textContent=target.toFixed(dec);return;}
+  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=(target*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target);}});},{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
+/* Skills globe */
+var GROUPS=[
+ {name:"Languages",color:"#70f5e5",skills:["Python","Java","C#","C++","SQL","TypeScript","Luau"]},
+ {name:"Cloud & DevOps",color:"#b4a2ff",skills:["AWS","Docker","Kubernetes","Linux","Git","CloudFormation","Lambda"]},
+ {name:"Backend & APIs",color:"#7fd0ff",skills:["FastAPI","ASP.NET Core","REST APIs","API Gateway","DynamoDB"]},
+ {name:"Frontend",color:"#ffd479",skills:["React","HTML & CSS","JavaScript"]},
+ {name:"AI & Data",color:"#ff9ecb",skills:["PyTorch","Gemini API","Firebase","Firestore"]}
+];
+var legend=document.getElementById("legend"),activeGroup=-1;
+GROUPS.forEach(function(g,i){
+  var b=document.createElement("button");
+  b.innerHTML="<b style='color:"+g.color+"'>"+g.name+"</b><span>"+g.skills.join(" · ")+"</span>";
+  function on(){activeGroup=i;syncLegend();}
+  function off(){activeGroup=-1;syncLegend();}
+  b.addEventListener("mouseenter",on);b.addEventListener("mouseleave",off);
+  b.addEventListener("focus",on);b.addEventListener("blur",off);
+  b.addEventListener("click",function(){activeGroup=(activeGroup===i?-1:i);syncLegend();});
+  legend.appendChild(b);
+});
+function syncLegend(){Array.prototype.forEach.call(legend.children,function(b,i){b.classList.toggle("active",i===activeGroup);});}
+var canvas=document.getElementById("globe"),ctx=canvas.getContext("2d");
+var tags=[];GROUPS.forEach(function(g,gi){g.skills.forEach(function(s){tags.push({label:s,group:gi,color:g.color});});});
+var N=tags.length,GA=Math.PI*(3-Math.sqrt(5));
+tags.forEach(function(t,i){var y=1-(i/(N-1))*2,r=Math.sqrt(Math.max(0,1-y*y)),th=GA*i;t.x=Math.cos(th)*r;t.y=y;t.z=Math.sin(th)*r;});
+var rotY=0.6,rotX=-0.35,velY=reduced?0:0.0035,velX=0,dragging=false,lastX=0,lastY=0,moved=0,hoverTag=null,W=0,H=0,DPR=1;
+function resize(){DPR=Math.min(window.devicePixelRatio||1,2);var r=canvas.getBoundingClientRect();W=r.width;H=r.height;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+window.addEventListener("resize",resize);resize();
+function project(t){
+  var cy=Math.cos(rotY),sy=Math.sin(rotY),cx=Math.cos(rotX),sx=Math.sin(rotX);
+  var x=t.x*cy-t.z*sy,z=t.x*sy+t.z*cy,y=t.y*cx-z*sx;z=t.y*sx+z*cx;
+  var R=Math.min(W,H)*0.40,scale=R/(R*2.6-z*R*0.9);
+  return{x:W/2+x*R*scale*2.2,y:H/2+y*R*scale*2.2,z:z,s:scale};
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var R=Math.min(W,H)*0.40;
+  ctx.beginPath();ctx.arc(W/2,H/2,R*0.92,0,Math.PI*2);
+  ctx.strokeStyle="rgba(112,245,229,.14)";ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.ellipse(W/2,H/2,R*0.92,R*0.34,0,0,Math.PI*2);ctx.strokeStyle="rgba(180,162,255,.10)";ctx.stroke();
+  var pts=tags.map(function(t){var p=project(t);p.t=t;return p;}).sort(function(a,b){return a.z-b.z;});
+  pts.forEach(function(p){
+    var depth=(p.z+1)/2,dim=(activeGroup>-1&&p.t.group!==activeGroup);
+    var alpha=dim?0.10:(0.25+depth*0.75);
+    var size=(11+depth*7)*(W<480?0.85:1);
+    ctx.font=(p.t===hoverTag?"700 ":"600 ")+size+"px 'Space Grotesk',sans-serif";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.globalAlpha=alpha;ctx.fillStyle=(activeGroup===p.t.group||p.t===hoverTag)?p.t.color:"#d7e6ea";
+    ctx.fillText(p.t.label,p.x,p.y);
+    p.t._px=p.x;p.t._py=p.y;p.t._depth=depth;
+  });
+  ctx.globalAlpha=1;
+  if(!dragging){rotY+=velY;rotX+=velX;velX*=0.94;if(!reduced)velY+=(0.0035-velY)*0.01;rotX=Math.max(-1.1,Math.min(1.1,rotX));}
+  requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw);
+function pos(e){var r=canvas.getBoundingClientRect();var c=e.touches?e.touches[0]:e;return{x:c.clientX-r.left,y:c.clientY-r.top};}
+canvas.addEventListener("pointerdown",function(e){dragging=true;moved=0;var p=pos(e);lastX=p.x;lastY=p.y;canvas.setPointerCapture(e.pointerId);});
+canvas.addEventListener("pointermove",function(e){
+  var p=pos(e);
+  if(dragging){
+    var dx=p.x-lastX,dy=p.y-lastY;moved+=Math.abs(dx)+Math.abs(dy);
+    rotY+=dx*0.008;rotX=Math.max(-1.1,Math.min(1.1,rotX+dy*0.006));
+    velY=dx*0.0009;velX=dy*0.0006;lastX=p.x;lastY=p.y;
+  }else{
+    hoverTag=null;var best=34;
+    tags.forEach(function(t){if(t._px===undefined)return;var d=Math.hypot(t._px-p.x,t._py-p.y);if(d<best&&t._depth>0.45){best=d;hoverTag=t;}});
+    if(hoverTag){activeGroup=hoverTag.group;}else if(activeGroup>-1&&!legend.matches(":hover")){activeGroup=-1;}
+    syncLegend();
+  }
+});
+function endDrag(){dragging=false;}
+canvas.addEventListener("pointerup",endDrag);
+canvas.addEventListener("pointercancel",endDrag);
+canvas.addEventListener("pointerleave",function(){hoverTag=null;if(activeGroup>-1){activeGroup=-1;syncLegend();}});
+})();
+</script>
 </body>
 </html>
