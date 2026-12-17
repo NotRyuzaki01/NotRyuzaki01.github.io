@@ -15,6 +15,7 @@
 <meta property="og:image" content="https://artem-kotliar.me/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/mark.png" type="image/png">
+<script>document.documentElement.classList.add("js")</script>
 <style>
 @font-face{font-family:"Space Grotesk";src:url("./assets/space-grotesk-latin.woff2") format("woff2");font-weight:300 700;font-display:swap}
 :root{--bg:#080b10;--panel:#0d1219;--panel2:#101722;--ink:#eef4f6;--muted:#9fb0ba;--cyan:#70f5e5;--violet:#b4a2ff;--line:rgba(180,220,225,.14);--radius:22px}
@@ -38,7 +39,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px)
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.ghost:hover{border-color:var(--violet);box-shadow:0 10px 34px rgba(180,162,255,.22)}
 main{position:relative;z-index:1}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 0 70px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 24px 70px}
 .eyebrow{color:var(--cyan);letter-spacing:.28em;text-transform:uppercase;font-size:.78rem;font-weight:700}
 .hero h1{font-size:clamp(2.9rem,8.4vw,6.6rem);line-height:.98;letter-spacing:-.02em;margin:22px 0 8px;max-width:12ch}
 .hero h1 .grad{background:linear-gradient(92deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -111,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .foot a{color:var(--muted);text-decoration:none;margin-left:18px}
 .foot a:hover{color:var(--cyan)}
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
 .hero .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
@@ -133,6 +134,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
  .reveal{opacity:1;transform:none}
 }
 </style>
+<link rel="stylesheet" href="./assets/home-fx.css">
 </head>
 <body>
 <div class="glow" aria-hidden="true"></div>
@@ -140,13 +142,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">ARTEM<b>.</b>KOTLIAR</a>
-    <nav aria-label="Sections">
+    <nav id="site-nav" aria-label="Sections">
       <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn ghost" href="./assets/resume.pdf">Resume</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
 <main id="top">
+  <canvas class="hero-net" aria-hidden="true"></canvas>
   <div class="wrap hero">
     <p class="eyebrow rise">Artem Kotliar · Sheridan College · Cloud Computing Co-op</p>
     <h1 class="rise">Systems that ship. <span class="grad">Cloud that holds.</span></h1>
@@ -162,6 +166,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
       <div class="stat reveal d2"><div class="n"><span data-count="250">0</span>+</div><div class="l">Students mentored as a Sheridan Peer Mentor</div></div>
       <div class="stat reveal d3"><div class="n">May 2027</div><div class="l">Available for a 16-month internship</div></div>
     </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to About"></a>
   </div>
 
   <section id="about">
@@ -278,6 +283,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <div class="wrap">
       <p class="kicker reveal">Contact</p>
       <h2 class="reveal">Let's build something<br>that <em>stays up.</em></h2>
+      <p class="local reveal"><span class="pulse-dot" aria-hidden="true"></span>Oakville / Toronto · <span data-local-time>Eastern Time</span></p>
       <p class="reveal">I'm looking for a 16-month internship from May 2027 in cloud, software, or data. The fastest way to reach me is email — I actually answer it.</p>
       <div class="cta reveal" style="justify-content:center">
         <a class="btn" href="mailto:artem.kotliar.work@gmail.com">artem.kotliar.work@gmail.com</a>
@@ -385,5 +391,6 @@ canvas.addEventListener("pointercancel",endDrag);
 canvas.addEventListener("pointerleave",function(){hoverTag=null;if(activeGroup>-1){activeGroup=-1;syncLegend();}});
 })();
 </script>
+<script src="./assets/home-fx.js" defer></script>
 </body>
 </html>
