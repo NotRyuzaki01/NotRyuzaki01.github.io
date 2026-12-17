@@ -26,9 +26,11 @@
   <link rel="icon" href="../assets/mark.png" type="image/png">
   <link rel="stylesheet" href="../assets/system.css">
   <link rel="stylesheet" href="../assets/card.css">
-    <link rel="stylesheet" href="../assets/animations.css">
+  <link rel="stylesheet" href="../assets/animations.css">
+  <link rel="stylesheet" href="../assets/card-fx.css">
+  <script>document.documentElement.classList.add("js-card")</script>
   <script type="module" src="../assets/contact.js"></script>
-    <script type="module" src="../assets/animations.js"></script>
+  <script type="module" src="../assets/card-fx.js"></script>
 </head>
 <body class="contact-card-page">
   <div class="card-shell">
@@ -37,10 +39,14 @@
       <span>Contact card</span>
     </header>
 
+    <div class="signal" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="flip-stage">
+    <div class="flip-inner" data-flip>
     <main class="identity-card" data-contact>
+      <div class="holo" aria-hidden="true"></div>
       <div class="identity-topline">
         <span>Developer profile</span>
-        <span class="identity-status"><span class="status-dot" aria-hidden="true"></span>Online</span>
+        <span class="identity-status"><span class="status-dot" aria-hidden="true"></span>Open to work</span>
       </div>
       <div class="identity-body">
         <div class="identity-profile">
@@ -62,11 +68,37 @@
         <div class="card-utilities" role="group" aria-label="More contact actions">
           <a href="https://github.com/NotRyuzaki01">GitHub <span class="card-icon card-icon-external" aria-hidden="true"></span></a>
           <a href="../assets/resume.pdf" download="Artem-Kotliar-Resume.pdf">Resume PDF <span aria-hidden="true">↓</span></a>
+          <button type="button" data-copy="artem.kotliar.work@gmail.com" hidden>Copy Email <span aria-hidden="true">⧉</span></button>
           <button type="button" data-share hidden>Share Profile <span class="card-icon card-icon-external" aria-hidden="true"></span></button>
+          <button type="button" data-flip-toggle aria-expanded="false" hidden>QR Code <span aria-hidden="true">▦</span></button>
         </div>
         <p class="contact-feedback" data-feedback role="status"></p>
+
+        <ul class="card-highlights" aria-label="Highlights">
+          <li><b>3.92</b> GPA at Sheridan</li>
+          <li><b>1M+</b> visits on my game</li>
+          <li><b>250+</b> students mentored</li>
+          <li><b>May 2027</b> 16-month internship</li>
+        </ul>
       </div>
     </main>
+    <section class="card-back" data-card-back aria-label="QR code for this card" hidden>
+      <div class="identity-topline">
+        <span>Scan to connect</span>
+        <span class="identity-status"><span class="status-dot" aria-hidden="true"></span>No NFC needed</span>
+      </div>
+      <div class="card-back-body">
+        <div class="qr-frame">
+          <img src="../assets/card-qr.svg" width="232" height="232" alt="QR code that opens artem-kotliar.me/card">
+          <span class="qr-scan" aria-hidden="true"></span>
+        </div>
+        <p class="card-back-name">Artem Kotliar</p>
+        <p class="card-back-url">artem-kotliar.me/card</p>
+        <button type="button" class="button card-action" data-flip-toggle>Back to card <span aria-hidden="true">↺</span></button>
+      </div>
+    </section>
+    </div>
+    </div>
   </div>
 </body>
 </html>

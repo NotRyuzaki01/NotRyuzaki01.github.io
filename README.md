@@ -28,6 +28,8 @@ The shared design system in [`assets/system.css`](assets/system.css) defines a c
 | [`assets/portfolio.js`](assets/portfolio.js) | Project and skill filters, project windows, command palette, and interactive navigation. |
 | [`card/index.html`](card/index.html) and [`assets/card.css`](assets/card.css) | Independent, mobile-first contact page and its layout. |
 | [`assets/contact.js`](assets/contact.js) | Copy actions, native profile sharing, and fallback feedback. |
+| [`assets/home-fx.js`](assets/home-fx.js) and [`assets/home-fx.css`](assets/home-fx.css) | Homepage motion layer: boot intro, hero network, card tilt, marquee, mobile menu, and the "deploy" easter egg. |
+| [`assets/card-fx.js`](assets/card-fx.js), [`assets/card-fx.css`](assets/card-fx.css) and [`assets/card-qr.svg`](assets/card-qr.svg) | Contact card motion layer: NFC arrival, holographic tilt, tap feedback, and the QR flip side for phones without NFC. Regenerate the QR image if the card URL changes. |
 | [`artem-kotliar.vcf`](artem-kotliar.vcf) and [`assets/resume.pdf`](assets/resume.pdf) | Public contact and résumé downloads. |
 
 ### Portfolio interactions

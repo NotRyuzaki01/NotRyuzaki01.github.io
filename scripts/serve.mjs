@@ -11,6 +11,7 @@ const mime = new Map([
   [".js", "text/javascript; charset=utf-8"],
   [".pdf", "application/pdf"],
   [".png", "image/png"],
+  [".svg", "image/svg+xml"],
   [".vcf", "text/vcard; charset=utf-8"],
   [".woff2", "font/woff2"],
 ]);
