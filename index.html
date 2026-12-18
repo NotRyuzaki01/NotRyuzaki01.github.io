@@ -117,9 +117,16 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .reveal.in{opacity:1;transform:none}
 .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
 .hero .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
-.hero .rise:nth-child(2){animation-delay:.1s}.hero .rise:nth-child(3){animation-delay:.2s}.hero .rise:nth-child(4){animation-delay:.3s}
+.hero .rise:nth-child(2){animation-delay:.1s}.hero .rise:nth-child(3){animation-delay:.2s}.hero .rise:nth-child(4){animation-delay:.3s}.hero .rise:nth-child(5){animation-delay:.4s}
 @keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
 @media(max-width:860px){
+ .hero{min-height:auto;padding:110px 0 56px}
+ .hero h1{font-size:clamp(3rem,15.5vw,5rem);line-height:.98}
+ .hero .tagline{font-size:clamp(1.3rem,6vw,1.8rem)}
+ .eyebrow{letter-spacing:.18em;font-size:.7rem;line-height:1.6}
+ .hero .sub{font-size:1.02rem}
+ .cta .btn{flex:1 1 auto;text-align:center}
+ .stats{margin-top:40px}
  .nav nav{display:none}
  .stats{grid-template-columns:repeat(2,1fr)}
  .about-grid,.more,.skills-layout{grid-template-columns:1fr}
