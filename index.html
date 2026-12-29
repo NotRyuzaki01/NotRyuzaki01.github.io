@@ -49,7 +49,7 @@ main{position:relative;z-index:1}
 .cta{display:flex;gap:14px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
 .stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.stat .n{font-size:1.9rem;font-weight:800;color:#ffc857}
+.stat .n{font-size:1.9rem;font-weight:800;background:linear-gradient(92deg,#38bdf8,#818cf8,#c084fc,#38bdf8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:metricflow 4s ease-in-out infinite alternate}
 .stat .l{color:var(--muted);font-size:.88rem}
 section{padding:110px 0}
 .kicker{color:var(--violet);letter-spacing:.28em;text-transform:uppercase;font-size:.76rem;font-weight:700}
@@ -74,8 +74,8 @@ h2 em{font-style:normal;color:var(--cyan)}
 .mock .bar i:first-child{background:var(--cyan)}
 .mock .row{padding:7px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:8px;background:rgba(255,255,255,.02)}
 .mock .row b{color:var(--cyan)}
-.metric{color:#ffc857;font-weight:800;white-space:nowrap;text-shadow:0 0 14px rgba(255,200,87,.22)}
-.mock .metric{color:#ffc857}
+.metric{font-weight:800;white-space:nowrap;background:linear-gradient(92deg,#38bdf8,#818cf8,#c084fc,#38bdf8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:metricflow 4s ease-in-out infinite alternate;filter:drop-shadow(0 0 10px rgba(129,140,248,.35))}
+.mock .metric{font-weight:800}
 .mock .row span{color:var(--muted)}
 .proj .tag{color:var(--violet);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;font-weight:700}
 .proj h3{font-size:1.8rem;margin:8px 0}
@@ -163,7 +163,8 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
 .tilt{transform-style:preserve-3d;transition:transform .35s ease,border-color .3s;will-change:transform}
 .stat{transition:transform .3s,border-color .3s}
 .stat:hover{transform:translateY(-4px);border-color:rgba(112,245,229,.45)}
-.stat .n{text-shadow:0 0 24px rgba(255,200,87,.35)}
+.stat .n{filter:drop-shadow(0 0 16px rgba(129,140,248,.45))}
+@keyframes metricflow{from{background-position:0% 50%}to{background-position:100% 50%}}
 .chips span{transition:transform .25s,border-color .25s,color .25s}
 .chips span:hover{transform:translateY(-2px);border-color:var(--cyan);color:var(--ink)}
 .visual img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -200,6 +201,7 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
  #particles,#cursor-glow{display:none}
  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
  .role-line .caret{animation:none}
+ .metric,.stat .n{animation:none;background-position:50% 50%}
 }
 @media(max-width:860px){
  .hero{min-height:auto;padding:110px 22px 56px}
