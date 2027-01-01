@@ -803,8 +803,8 @@ canvas.addEventListener("pointermove",function(e){
   var p=pos(e);
   if(dragging){
     var dx=p.x-lastX,dy=p.y-lastY;moved+=Math.abs(dx)+Math.abs(dy);
-    rotY+=dx*0.008;rotX=Math.max(-1.1,Math.min(1.1,rotX+dy*0.006));
-    velY=dx*0.0009;velX=dy*0.0006;lastX=p.x;lastY=p.y;
+    rotY-=dx*0.008;rotX=Math.max(-1.1,Math.min(1.1,rotX-dy*0.006));
+    velY=-dx*0.0009;velX=-dy*0.0006;lastX=p.x;lastY=p.y;
   }else{
     hoverTag=null;var best=34;
     tags.forEach(function(t){if(t._px===undefined||t._show<.5)return;var d=Math.hypot(t._px-p.x,t._py-p.y);if(d<best&&t._depth>0.45){best=d;hoverTag=t;}});
