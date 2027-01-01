@@ -286,6 +286,24 @@ test('keyboard users can skip to the content and section links resolve', async (
   });
 });
 
+test('product carousel advances, pauses and responds to its dots', async () => {
+  await checkPage({}, async (page) => {
+    await open(page, '/');
+    const carousel = page.locator('.carousel');
+    const current = () => carousel.locator('[aria-current]').getAttribute('data-slide');
+    await carousel.scrollIntoViewIfNeeded();
+    await page.mouse.move(0, 0);
+    assert.equal(await current(), '0');
+    await carousel.locator('[data-slide="1"][aria-current]').waitFor({ timeout: 9000 });
+    await carousel.getByRole('button', { name: 'Show Currency Popup UI' }).click();
+    await carousel.locator('[data-slide="2"][aria-current]').waitFor();
+    await assertVisible(carousel.getByRole('button', { name: 'Play slideshow' }));
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(4500);
+    assert.equal(await current(), '2', 'Carousel moved while paused');
+  });
+});
+
 test('selecting a skill group highlights it', async () => {
   await checkPage({ reducedMotion: 'reduce' }, async (page) => {
     await open(page, '/');
