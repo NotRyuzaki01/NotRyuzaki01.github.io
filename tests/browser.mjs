@@ -173,7 +173,7 @@ test('the exported card works on a project-site subpath and serves valid local d
     assert.equal(previewResponse.status(), 200);
     assert.match(previewResponse.headers()['content-type'], /^image\//);
     assert.equal(await page.getByRole('link', { name: 'LinkedIn', exact: true }).getAttribute('href'), 'https://www.linkedin.com/in/artem-kotliar');
-    assert.equal(await page.getByRole('link', { name: 'GitHub', exact: true }).getAttribute('href'), 'https://github.com/NotRyuzaki01');
+    assert.equal(await page.getByRole('link', { name: 'GitHub', exact: true }).getAttribute('href'), 'https://github.com/artem-kotliar');
     assert.equal(await page.getByRole('link', { name: /^Email\b/ }).getAttribute('href'), 'mailto:artem.kotliar.work@gmail.com');
 
     const vCard = (await download(page, 'Save Contact')).toString();

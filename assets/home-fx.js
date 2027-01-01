@@ -638,7 +638,7 @@
   });
 
   console.log(
-    "%c artem-kotliar.me %c built by hand — curious? github.com/NotRyuzaki01 · try typing \"deploy\"",
+    "%c artem-kotliar.me %c built by hand — curious? github.com/artem-kotliar · try typing \"deploy\"",
     "background:#70f5e5;color:#04231f;font-weight:700;padding:2px 6px;border-radius:4px",
     "color:#b4a2ff",
   );

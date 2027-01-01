@@ -52,7 +52,7 @@ The current GitHub Pages source is the repository root on `main`. `CNAME` declar
 
 - Update [`index.html`](index.html) and [`card/index.html`](card/index.html) together when public profile details change. Update contact link targets, copy values, and [`artem-kotliar.vcf`](artem-kotliar.vcf) when an approved address or URL changes.
 - Keep the vCard to details approved for public sharing. Preserve its vCard format and CRLF line endings when editing. Open the resulting file in a contacts app to verify the name, title, email, and website after an update.
-- Replace [`assets/resume.pdf`](assets/resume.pdf) with the current public PDF from the [résumé repository](https://github.com/NotRyuzaki01/resume). Review the exported PDF before adding it to the site since it can contain more information than the contact card.
+- Replace [`assets/resume.pdf`](assets/resume.pdf) with the current public PDF from the [résumé repository](https://github.com/artem-kotliar/resume). Review the exported PDF before adding it to the site since it can contain more information than the contact card.
 - Review availability, ongoing roles, education dates, and published metrics before release. The source portfolio has no verified course list, public demos for featured projects, or approved portrait and project screenshots. Add these when source materials are provided. The project graphics are original illustrations.
 - Keep canonical and Open Graph metadata accurate. The branded preview image is [`assets/social-card.png`](assets/social-card.png). Use an absolute HTTPS URL for the image, and verify the card link’s preview after release.
 - After edits, build and run the checks. Before reprogramming a tag, verify the public card URL on an actual phone and test a clean contact import.
