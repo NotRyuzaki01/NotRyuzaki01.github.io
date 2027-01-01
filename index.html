@@ -229,6 +229,8 @@ h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:28px}
 .mock{position:static;height:100%;padding:24px;font-size:.86rem}
 .mock .row{animation:none}
 .mock .row:last-child{margin-bottom:0}
+.visual.shot{aspect-ratio:16/10}
+.more a img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:16px}
 .more-title{font-size:1.4rem;margin:44px 0 16px}
 .more{grid-template-columns:repeat(3,1fr)}
 .more a{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--panel2),var(--panel))}
@@ -353,17 +355,17 @@ h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:28px}
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>49 purchases</b> <span>Roblox Gun/Melee System</span></div><div class="row"><b>24 purchases</b> <span>DonutWorth for Minecraft</span></div><div class="row"><b>9 purchases</b> <span>Currency Popup UI System</span></div><div class="row"><b>82</b> <span>purchases in total</span></div></div></div>
+        <div class="visual shot"><img src="./assets/projects/donutworth.webp" width="960" height="600" alt="DonutWorth adding a sell price to an item tooltip in Minecraft" loading="lazy"></div>
         <div>
           <p class="tag">Commercial products</p>
           <h3>Paid developer tools</h3>
-          <p>Three tools I build, sell, and support on the BuiltByBit marketplace: an event-driven Java economy plugin for Minecraft servers, and combat and UI systems for Roblox developers.</p>
+          <p>Three tools I build, sell, and support on the BuiltByBit marketplace, with <span class="metric">82</span> purchases in total: an event-driven Java economy plugin for Minecraft servers, and combat and UI systems for Roblox developers.</p>
           <div class="chips"><span>Java</span><span>Luau</span><span>Spigot/Bukkit API</span></div>
           <p class="links"><a class="link" href="https://builtbybit.com/resources/donutworth.68882/">DonutWorth<span aria-hidden="true"> →</span></a><a class="link" href="https://builtbybit.com/resources/roblox-gun-melee-system.70486/">Gun/Melee System<span aria-hidden="true"> →</span></a><a class="link" href="https://builtbybit.com/resources/currency-popup-ui-system.108494/">Currency Popup<span aria-hidden="true"> →</span></a></p>
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>$</b> <span>cfn-cost-guard risky.yaml</span></div><div class="row"><b>HIGH</b> <span>COST001 · NAT gateway billed hourly</span></div><div class="row"><b>HIGH</b> <span>SEC001 · SSH open to the internet</span></div><div class="row"><b>LOW</b> <span>COST006 · logs kept forever</span></div></div></div>
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>$</b> <span>cfn-cost-guard risky.yaml</span></div><div class="row"><b>HIGH</b> <span>NAT gateways are billed hourly, even when idle</span></div><div class="row"><b>HIGH</b> <span>SSH (port 22) is open to the whole internet</span></div><div class="row"><b>LOW</b> <span>logs are kept (and billed) forever</span></div></div></div>
         <div>
           <p class="tag">Open source · AWS and Python</p>
           <h3>cfn-cost-guard</h3>
@@ -373,11 +375,11 @@ h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:28px}
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>MVC</b> <span>Razor pages for students and admins</span></div><div class="row"><b>API</b> <span>chats, messages, membership checks</span></div><div class="row"><b>EF Core</b> <span>one default chat per course</span></div><div class="row"><b>Tests</b> <span>MSTest and Moq</span></div></div></div>
+        <div class="visual shot"><img src="./assets/projects/classmate.webp" width="1120" height="700" alt="ClassMate course chat with messages between three sample students" loading="lazy"></div>
         <div>
           <p class="tag">Group project · Team of 4</p>
           <h3>ClassMate</h3>
-          <p>A platform where students enroll in courses and talk in course chats. I built the chat feature end to end, including the API, pages, migrations, and tests, and made it safe when two students send the first message at once.</p>
+          <p>A platform where students enroll in courses and chat with their classmates. I built the chat feature end to end, from the database and API to the web pages and tests.</p>
           <div class="chips"><span>C#</span><span>ASP.NET Core MVC</span><span>Entity Framework Core</span><span>SQLite</span></div>
           <a class="link" href="https://github.com/FarhaanQaisarUsmani-personal/ClassMate">View the code<span aria-hidden="true"> →</span></a>
         </div>
@@ -385,9 +387,9 @@ h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:28px}
 
       <h3 class="more-title reveal">More projects</h3>
       <div class="more">
-        <a class="reveal" href="https://refer-madness.pages.dev/"><p class="tag">Live game</p><h4>Refer Madness</h4><p>Practice internship outreach by convincing seven AI characters to refer you, with an LLM behind every reply.</p><p class="stack">JavaScript · Cloudflare Workers · LLM API</p></a>
-        <a class="reveal d1" href="/cyberaware/"><p class="tag">Live site</p><h4>CyberAware</h4><p>Security news from seven outlets plus critical CVEs, in plain language, with a saved copy when feeds fail.</p><p class="stack">JavaScript · RSS · NVD API</p></a>
-        <a class="reveal d2" href="https://devpost.com/software/wastewise-2lrzn3"><p class="tag">Hackathon · GenAI Genesis</p><h4>WasteWise</h4><p>Scans grocery receipts into an inventory, then sends expiry reminders and suggests recipes.</p><p class="stack">FastAPI · PyTorch · React · Firebase</p></a>
+        <a class="reveal" href="https://refer-madness.pages.dev/"><img src="./assets/projects/refer-madness.webp" width="800" height="450" alt="Refer Madness home feed with posts from fictional employees" loading="lazy"><p class="tag">Live game</p><h4>Refer Madness</h4><p>Practice internship outreach by convincing seven AI characters to refer you, with an LLM behind every reply.</p><p class="stack">JavaScript · Cloudflare Workers · LLM API</p></a>
+        <a class="reveal d1" href="/cyberaware/"><img src="./assets/projects/cyberaware.webp" width="800" height="450" alt="CyberAware front page with live security counts" loading="lazy"><p class="tag">Live site</p><h4>CyberAware</h4><p>Security news from seven outlets plus critical CVEs, in plain language, with a saved copy when feeds fail.</p><p class="stack">JavaScript · RSS · NVD API</p></a>
+        <a class="reveal d2" href="https://devpost.com/software/wastewise-2lrzn3"><img src="./assets/projects/wastewise.webp" width="800" height="450" alt="WasteWise recipe screen with scanned ingredients" loading="lazy"><p class="tag">Hackathon · Team of 4</p><h4>WasteWise</h4><p>Scans groceries into an inventory, sends expiry reminders, and suggests recipes. Built at GenAI Genesis.</p><p class="stack">FastAPI · PyTorch · React · Firebase</p></a>
       </div>
     </div>
   </section>

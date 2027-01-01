@@ -161,7 +161,7 @@ async function download(page, name) {
 }
 
 test('the exported card works on a project-site subpath and serves valid local downloads', async () => {
-  await checkPage({ acceptDownloads: true }, async (page) => {
+  await checkPage({ acceptDownloads: true, reducedMotion: 'reduce' }, async (page) => {
     await open(page, `${mount}/card`);
     assert.equal(new URL(page.url()).pathname, `${mount}/card/`);
     await assertCardControls(page);
@@ -182,7 +182,7 @@ test('the exported card works on a project-site subpath and serves valid local d
     assert.match(vCard, /^EMAIL[^:]*:artem\.kotliar\.work@gmail\.com\r?$/m);
     assert.ok(vCard.endsWith('END:VCARD\r\n'));
     assert.doesNotMatch(vCard, /^(TEL|ADR|BDAY|GEO|PHOTO)([;:]|\.)/mi);
-    const resume = await download(page, 'Résumé PDF');
+    const resume = await download(page, 'Resume PDF');
     assert.equal(resume.subarray(0, 5).toString(), '%PDF-');
     await page.getByRole('link', { name: 'View Portfolio', exact: true }).click();
     assert.equal(new URL(page.url()).pathname, `${mount}/`);
@@ -192,7 +192,7 @@ test('the exported card works on a project-site subpath and serves valid local d
 
 for (const mode of ['native', 'cancelled', 'fallback', 'manual']) {
   test(`card share handles ${mode} mode`, async () => {
-    await checkPage({}, async (page) => {
+    await checkPage({ reducedMotion: 'reduce' }, async (page) => {
       await page.addInitScript((mode) => {
         window.shareCalls = [];
         window.clipboardWrites = [];
@@ -232,123 +232,76 @@ for (const mode of ['native', 'cancelled', 'fallback', 'manual']) {
   });
 }
 
-test('static navigation and details work with JavaScript disabled', async () => {
+test('content and navigation work with JavaScript disabled', async () => {
   await checkPage({ javaScriptEnabled: false }, async (page) => {
     await open(page, `${mount}/`);
     await assertVisible(page.getByRole('heading', { name: 'Artem Kotliar', exact: true }));
-    for (const id of ['projects', 'experience', 'skills', 'education', 'contact']) {
-      await assertVisible(page.locator(`nav a[href="#${id}"]`).first());
+    for (const id of ['experience', 'projects', 'skills', 'about', 'contact']) {
+      await assertVisible(page.locator(`nav a[href="#${id}"]`));
       await assertVisible(page.locator(`#${id}`));
     }
-    assert.ok(await page.locator('#projects [data-project]:visible').count() >= 6);
-    const project = page.locator('#projects [data-project-details]').first();
-    await project.locator('summary').click();
-    assert.equal(await project.evaluate((details) => details.open), true);
+    const hidden = await page.locator('.reveal').evaluateAll((items) => items.filter((item) => getComputedStyle(item).opacity !== '1').length);
+    assert.equal(hidden, 0, 'Content hidden without JavaScript');
     await open(page, `${mount}/card/`);
     await assertCardControls(page);
     await assertHidden(page.locator('[data-share]'));
   });
 });
 
-test('project directory supports filters, detail windows, maximize, close and focus return', async () => {
+test('every project has a link and its images load with alt text', async () => {
   await checkPage({ reducedMotion: 'reduce' }, async (page) => {
-    await open(page, '/');
-    const projects = page.locator('#projects');
-    const cards = projects.locator('[data-project]');
-    const total = await cards.count();
-    await page.locator('nav a[href="#projects"]').first().click();
-    await page.waitForURL('**/#projects');
-    const cloud = projects.locator('[data-filter="cloud"]');
-    await cloud.click();
-    assert.equal(await cloud.getAttribute('aria-pressed'), 'true');
-    const cloudCount = await cards.filter({ visible: true }).count();
-    assert.ok(cloudCount > 0 && cloudCount < total);
-    await assertVisible(cards.filter({ hasText: 'Cloud Message Board' }));
-    await assertHidden(cards.filter({ hasText: 'WasteWise' }));
-    await projects.locator('[data-filter="all"]').click();
-    assert.equal(await cards.filter({ visible: true }).count(), total);
-
-    const opener = cards.filter({ hasText: 'WasteWise' }).locator('[data-project-open]');
-    await opener.click();
-    const dialog = page.locator('#project-window');
-    await assertVisible(dialog);
-    assert.match(await dialog.innerText(), /WasteWise/);
-    const maximize = dialog.locator('[data-expand-window]');
-    const previousWidth = (await dialog.boundingBox()).width;
-    await maximize.click();
-    assert.equal(await maximize.getAttribute('aria-pressed'), 'true');
-    assert.ok((await dialog.boundingBox()).width >= previousWidth);
-    await dialog.locator('[data-close-dialog]').click();
-    await assertHidden(dialog);
-    assert.equal(await opener.evaluate((button) => button === document.activeElement), true);
+    await open(page, `${mount}/`);
+    const projects = await page.locator('#projects .proj, #projects .more a').evaluateAll((cards) => cards.map((card) => ({
+      name: card.querySelector('h3, h4')?.textContent,
+      links: [card, ...card.querySelectorAll('a')].filter((link) => link.getAttribute('href')).length,
+    })));
+    assert.ok(projects.length >= 7);
+    for (const { name, links } of projects) assert.ok(name && links > 0, `Project without a link: ${name}`);
+    const images = page.locator('#projects img');
+    assert.ok(await images.count() >= 5);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      const source = await image.getAttribute('src');
+      assert.ok(await image.getAttribute('alt'), `Missing alt text: ${source}`);
+      await image.evaluate((element) => element.decode());
+      assert.ok(await image.evaluate((element) => element.naturalWidth > 0), `Image did not load: ${source}`);
+    }
   });
 });
 
-test('experience and skill details expand, and skill filtering resets', async () => {
-  await checkPage({}, async (page) => {
-    await open(page, '/');
-    const experience = page.locator('#experience details').filter({ hasText: 'Peer Mentor' });
-    const initialState = await experience.evaluate((details) => details.open);
-    await experience.locator('summary').click();
-    assert.equal(await experience.evaluate((details) => details.open), !initialState);
-
-    const skills = page.locator('#skills');
-    const cards = skills.locator('[data-skill]');
-    const total = await cards.filter({ visible: true }).count();
-    const group = skills.locator('[data-filter]:not([data-filter="all"])').first();
-    await group.click();
-    assert.equal(await group.getAttribute('aria-pressed'), 'true');
-    const visibleCards = cards.filter({ visible: true });
-    assert.ok(await visibleCards.count() > 0);
-    assert.ok(await visibleCards.count() < total);
-    const skill = visibleCards.first();
-    await skill.locator('summary').click();
-    assert.equal(await skill.evaluate((details) => details.open), true);
-    await skills.locator('[data-filter="all"]').click();
-    assert.equal(await cards.filter({ visible: true }).count(), total);
-  });
-});
-
-test('command palette uses the keyboard to open, search, navigate and close', async () => {
+test('keyboard users can skip to the content and section links resolve', async () => {
   await checkPage({ reducedMotion: 'reduce' }, async (page) => {
     await open(page, '/');
     await page.keyboard.press('Tab');
     assert.match(await page.locator(':focus').innerText(), /skip/i);
-    const opener = page.locator('[data-open-palette]').first();
-    const palette = page.locator('#command-palette');
-    const search = palette.locator('[data-command-search]');
-    await opener.focus();
-    await page.keyboard.press('ControlOrMeta+k');
-    await assertVisible(palette);
-    assert.equal(await search.evaluate((input) => input === document.activeElement), true);
-    await page.keyboard.press('Escape');
-    await assertHidden(palette);
-    assert.equal(await opener.evaluate((button) => button === document.activeElement), true);
-    await opener.click();
-    await search.fill('education');
-    const commands = palette.locator('[data-command]').filter({ visible: true });
-    assert.equal(await commands.count(), 1);
-    assert.match(await commands.first().innerText(), /education/i);
-    await search.press('Enter');
-    await assertHidden(palette);
-    await page.waitForURL('**/#education');
+    await page.keyboard.press('Enter');
+    await page.waitForURL('**/#main');
+    for (const link of await page.locator('header nav a').all()) {
+      const hash = await link.getAttribute('href');
+      await link.click();
+      await page.waitForURL(`**/${hash}`);
+      const top = await page.locator(hash).evaluate((section) => section.getBoundingClientRect().top);
+      assert.ok(top < page.viewportSize().height, `${hash} is not on screen`);
+    }
   });
 });
 
-test('portfolio contact terminal copies the verified email and navigates to the card', async () => {
-  await checkPage({}, async (page) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'clipboard', { value: {
-        writeText: async (value) => { window.copiedValue = value; },
-      } });
-    });
+test('selecting a skill group highlights it', async () => {
+  await checkPage({ reducedMotion: 'reduce' }, async (page) => {
+    await open(page, '/');
+    const groups = page.locator('#legend button');
+    assert.ok(await groups.count() >= 5);
+    await groups.nth(1).hover();
+    assert.match(await groups.nth(1).getAttribute('class') || '', /active/);
+    assert.equal(await page.locator('#legend button.active').count(), 1);
+  });
+});
+
+test('portfolio contact links use the verified email and reach the card', async () => {
+  await checkPage({ reducedMotion: 'reduce' }, async (page) => {
     await open(page, `${mount}/#contact`);
-    const terminal = page.locator('#contact');
-    const email = 'artem.kotliar.work@gmail.com';
-    assert.equal(await terminal.locator('a[href^="mailto:"]').first().getAttribute('href'), `mailto:${email}`);
-    await terminal.locator(`[data-copy="${email}"]`).click();
-    assert.equal(await page.evaluate(() => window.copiedValue), email);
-    await terminal.locator('a[href$="/card/"], a[href="card/"]').click();
+    assert.equal(await page.locator('#contact a[href^="mailto:"]').getAttribute('href'), 'mailto:artem.kotliar.work@gmail.com');
+    await page.getByRole('link', { name: 'Contact card', exact: true }).click();
     await page.waitForURL(`**${mount}/card/`);
   });
 });
