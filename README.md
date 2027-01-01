@@ -1,6 +1,6 @@
-# ARTEM OS
+# artem-kotliar.me
 
-Artem Kotliar’s developer portfolio presents projects, experience, technical skills, and education in a workstation-inspired interface. The standalone [digital contact card](card/index.html) is designed for the URL stored on Artem’s rewritable NFC tag.
+My developer portfolio: experience, projects, skills, and contact details. The standalone [digital contact card](card/index.html) is the page my NFC tag opens. Plain HTML, CSS, and JavaScript, hosted on GitHub Pages.
 
 ## Local development
 
@@ -23,18 +23,13 @@ The shared design system in [`assets/system.css`](assets/system.css) defines a c
 
 | File | Responsibility |
 | --- | --- |
-| [`index.html`](index.html) | Portfolio content, conventional section links, project and skill categories, and accessible dialog markup. |
-| [`assets/portfolio.css`](assets/portfolio.css) | Portfolio layouts, application windows, and original project illustrations. |
-| [`assets/portfolio.js`](assets/portfolio.js) | Project and skill filters, project windows, command palette, and interactive navigation. |
+| [`index.html`](index.html) | Homepage content, styles, project carousel, and social metadata. |
+| [`archive/v1/`](archive/v1/) | Previous homepage, kept for reference and hidden from search engines. |
+| [`robots.txt`](robots.txt) and [`sitemap.xml`](sitemap.xml) | Search engine instructions and page list. |
 | [`card/index.html`](card/index.html) and [`assets/card.css`](assets/card.css) | Independent, mobile-first contact page and its layout. |
 | [`assets/contact.js`](assets/contact.js) | Copy actions, native profile sharing, and fallback feedback. |
-| [`assets/home-fx.js`](assets/home-fx.js) and [`assets/home-fx.css`](assets/home-fx.css) | Homepage motion layer: boot intro, hero network, card tilt, marquee, mobile menu, and the "deploy" easter egg. |
 | [`assets/card-fx.js`](assets/card-fx.js), [`assets/card-fx.css`](assets/card-fx.css) and [`assets/card-qr.svg`](assets/card-qr.svg) | Contact card motion layer: NFC arrival, holographic tilt, tap feedback, and the QR flip side for phones without NFC. Regenerate the QR image if the card URL changes. |
 | [`artem-kotliar.vcf`](artem-kotliar.vcf) and [`assets/resume.pdf`](assets/resume.pdf) | Public contact and résumé downloads. |
-
-### Portfolio interactions
-
-Use the navigation to reach any section, or open the searchable command palette with **Ctrl+K** on Windows and Linux or **⌘+K** on macOS. **Esc** closes an open window or palette. Projects and technical skills can be filtered by category. The project window provides an expanded view, and experience and skill details open in place. Portfolio sections, contact links, and inline details remain available with JavaScript disabled.
 
 ### Contact card
 
