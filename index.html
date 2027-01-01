@@ -4,17 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080b10">
-<title>Artem Kotliar — Cloud, Software &amp; Systems That Ship</title>
-<meta name="description" content="Artem Kotliar — third-year Computer Science (cloud computing co-op) at Sheridan College, 3.92 GPA, graduating April 2029. Seeking a 16-month internship from May 2027.">
+<title>Artem Kotliar | Software and Cloud Developer</title>
+<meta name="description" content="Artem Kotliar is a third-year Computer Science (Cloud Computing) student at Sheridan College, open to a 16-month software or cloud co-op from May 2027.">
 <link rel="canonical" href="https://artem-kotliar.me/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Artem Kotliar">
-<meta property="og:title" content="Artem Kotliar — Cloud, Software &amp; Systems That Ship">
-<meta property="og:description" content="Sheridan CS, cloud computing co-op. Seeking a 16-month internship from May 2027.">
+<meta property="og:title" content="Artem Kotliar | Software and Cloud Developer">
+<meta property="og:description" content="Computer Science (Cloud Computing) student at Sheridan College. Open to a 16-month co-op from May 2027.">
 <meta property="og:url" content="https://artem-kotliar.me/">
 <meta property="og:image" content="https://artem-kotliar.me/assets/social-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./assets/mark.png" type="image/png">
+<script>document.documentElement.classList.add("js")</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Artem Kotliar","url":"https://artem-kotliar.me/","affiliation":{"@type":"CollegeOrUniversity","name":"Sheridan College"},"sameAs":["https://github.com/NotRyuzaki01","https://www.linkedin.com/in/artem-kotliar"]}</script>
 <style>
 @font-face{font-family:"Space Grotesk";src:url("./assets/space-grotesk-latin.woff2") format("woff2");font-weight:300 700;font-display:swap}
 :root{--bg:#080b10;--panel:#0d1219;--panel2:#101722;--ink:#eef4f6;--muted:#9fb0ba;--cyan:#70f5e5;--violet:#b4a2ff;--line:rgba(180,220,225,.14);--radius:22px}
@@ -125,7 +127,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 /* ===== Dynamic layer (Dec 24, 2026) ===== */
 #progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--cyan),var(--violet));z-index:100;pointer-events:none}
 #particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55}
-#cursor-glow{position:fixed;top:0;left:0;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s;background:radial-gradient(circle,rgba(112,245,229,.09),rgba(180,162,255,.05) 40%,transparent 65%);transform:translate(-50%,-50%)}
 .aurora{position:absolute;inset:-20% -10% auto -10%;height:130%;pointer-events:none;z-index:-1;overflow:hidden}
 .aurora i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;will-change:transform}
 .aurora i:nth-child(1){width:46vw;height:46vw;min-width:320px;min-height:320px;background:radial-gradient(circle,rgba(112,245,229,.34),transparent 65%);top:-12%;left:-6%;animation:drift1 16s ease-in-out infinite alternate}
@@ -137,17 +138,6 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 .hero h1 .grad,.hero .tagline .grad,h2 em{background-size:220% 100%;animation:gradflow 7s ease-in-out infinite alternate}
 h2 em{background:linear-gradient(92deg,var(--cyan),var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes gradflow{from{background-position:0% 50%}to{background-position:100% 50%}}
-.role-line{display:flex;align-items:center;gap:.55em;font-size:clamp(1rem,2.2vw,1.25rem);color:var(--muted);margin-top:14px;min-height:1.7em;font-weight:600}
-.role-line .prompt{color:var(--cyan);font-family:ui-monospace,Menlo,monospace}
-#role-text{color:var(--ink)}
-.role-line .caret{display:inline-block;width:2px;height:1.05em;background:var(--cyan);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;position:relative;z-index:1;background:rgba(13,18,25,.55);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 34s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{white-space:nowrap;padding:0 22px;color:var(--muted);font-weight:600;letter-spacing:.06em}
-.marquee-track span b{color:var(--cyan);font-weight:700}
-@keyframes marquee{to{transform:translateX(-50%)}}
 .btn{position:relative;overflow:hidden;will-change:transform}
 .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease;pointer-events:none}
 .btn:hover::after{transform:translateX(120%)}
@@ -158,9 +148,6 @@ h2 em{background:linear-gradient(92deg,var(--cyan),var(--violet),var(--cyan));-w
 header{transition:background .3s,box-shadow .3s}
 header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.45)}
 .about-card,.proj,.more a,.stat,.globe-box{position:relative}
-.about-card::before,.proj::before,.more a::before,.stat::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(112,245,229,.13),transparent 45%)}
-.about-card:hover::before,.proj:hover::before,.more a:hover::before,.stat:hover::before{opacity:1}
-.tilt{transform-style:preserve-3d;transition:transform .35s ease,border-color .3s;will-change:transform}
 .stat{transition:transform .3s,border-color .3s}
 .stat:hover{transform:translateY(-4px);border-color:rgba(112,245,229,.45)}
 .stat .n{filter:drop-shadow(0 0 16px rgba(129,140,248,.45))}
@@ -169,38 +156,24 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
 .chips span:hover{transform:translateY(-2px);border-color:var(--cyan);color:var(--ink)}
 .visual img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .proj:hover .visual img{transform:scale(1.05)}
-.mock .row{animation:rowin .7s cubic-bezier(.2,.7,.2,1) both}
-.mock .row:nth-child(3){animation-delay:.12s}.mock .row:nth-child(4){animation-delay:.24s}.mock .row:nth-child(5){animation-delay:.36s}
-@keyframes rowin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 .job{transition:padding-left .3s,background .3s;border-radius:12px}
 .job:hover{padding-left:14px;background:linear-gradient(90deg,rgba(112,245,229,.05),transparent 60%)}
 .legend button{transition:border-color .25s,background .25s,transform .25s}
 .legend button:hover,.legend button.active{transform:translateX(4px)}
-.reveal{filter:blur(6px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s ease}
-.reveal.in{filter:blur(0)}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
 #to-top{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(13,18,25,.85);color:var(--cyan);font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .3s,transform .3s,border-color .3s;backdrop-filter:blur(10px)}
 #to-top.show{opacity:1;pointer-events:auto;transform:none}
 #to-top:hover{border-color:var(--cyan)}
-.scroll-hint{margin-top:44px;color:var(--muted);font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
-.scroll-hint::after{content:"";width:52px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);animation:hintpulse 2.2s ease-in-out infinite}
-@keyframes hintpulse{0%,100%{opacity:.35;transform:scaleX(.7);transform-origin:0 50%}50%{opacity:1;transform:scaleX(1)}}
 @media(hover:none),(pointer:coarse){
- #cursor-glow{display:none}
- .tilt{transform:none!important}
  .legend button:hover{transform:none}
  .job:hover{padding-left:0}
 }
 @media(max-width:860px){
  .aurora i{filter:blur(50px);opacity:.42}
- .marquee-track{animation-duration:26s}
- .role-line{font-size:.98rem}
  #to-top{right:14px;bottom:14px}
 }
 @media(prefers-reduced-motion:reduce){
- #particles,#cursor-glow{display:none}
- .marquee-track{animation:none;flex-wrap:wrap;width:auto}
- .role-line .caret{animation:none}
+ #particles{display:none}
  .metric,.stat .n{animation:none;background-position:50% 50%}
 }
 @media(max-width:860px){
@@ -225,170 +198,225 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
  *,*::before,*::after{animation:none!important;transition:none!important}
  .reveal{opacity:1;transform:none}
 }
+/* ===== Recruiter-focused layout ===== */
+html{scroll-padding-top:84px}
+.skip{position:fixed;left:16px;top:-60px;z-index:200;background:var(--cyan);color:#04231f;padding:10px 16px;border-radius:10px;font-weight:700}
+.skip:focus{top:12px}
+html:not(.js) .reveal{opacity:1;transform:none}
+html,body,main{overflow-x:clip}
+#particles{opacity:.3;width:100%;height:100%}
+.nav .btn{padding:8px 18px}
+.hero{min-height:auto;padding-top:128px;padding-bottom:56px}
+.hero h1{font-size:clamp(3.2rem,9.4vw,7rem);margin:20px 0 14px}
+.hero .tagline{font-size:clamp(1.35rem,3vw,2.1rem);margin:0}
+.hero .sub{margin:14px 0 28px}
+.status{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;border:1px solid rgba(112,245,229,.35);background:rgba(112,245,229,.08);border-radius:999px;padding:7px 16px;font-size:.92rem;font-weight:600}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.stats{margin-top:48px}
+.stat{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:18px 20px}
+.stat dt{color:var(--muted);font-size:.9rem;line-height:1.4}
+.stat dd{font-size:1.9rem;font-weight:700;line-height:1.3;color:var(--cyan)}
+.metric{font-weight:700;background:none;color:var(--ink);-webkit-text-fill-color:currentColor;animation:none;filter:none}
+section{padding:88px 0}
+section+section{border-top:1px solid var(--line)}
+h2{font-size:clamp(1.9rem,4vw,2.9rem);margin-bottom:28px}
+.lede{margin:-14px 0 32px}
+.job ul{padding-left:18px;display:grid;gap:6px;max-width:72ch}
+.job .where{margin-bottom:10px}
+.proj .tag,.more .tag{color:var(--violet);letter-spacing:.06em;text-transform:none;font-size:.88rem;font-weight:600;margin-bottom:0}
+.proj .links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0}
+.visual{min-height:0}
+.mock{position:static;height:100%;padding:24px;font-size:.86rem}
+.mock .row{animation:none}
+.mock .row:last-child{margin-bottom:0}
+.more-title{font-size:1.4rem;margin:44px 0 16px}
+.more{grid-template-columns:repeat(3,1fr)}
+.more a{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--panel2),var(--panel))}
+.more h4{font-size:1.25rem;margin:4px 0 6px}
+.more .stack{margin-top:auto;padding-top:16px;font-size:.84rem;color:var(--ink);opacity:.85}
+.skills-layout{grid-template-columns:1.25fr 1fr}
+.legend button b{color:var(--c,var(--cyan))}
+.globe-box{max-width:460px;width:100%;justify-self:center;background:none;border:0}
+.about-grid{grid-template-columns:repeat(3,1fr)}
+.about-card h3{margin-top:0}
+.contact{padding:110px 0}
+.contact h2{font-size:clamp(2.4rem,6vw,4rem)}
+.contact .cta{justify-content:center}
+@media(max-width:860px){
+ .nav{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:4px}
+ .nav nav{display:flex;order:3;width:100%;justify-content:space-between;gap:8px}
+ .nav nav a{font-size:.88rem;padding:6px 0}
+ html{scroll-padding-top:112px}
+ .hero{padding:132px 24px 44px}
+ .hero h1{font-size:clamp(2.9rem,15vw,5rem)}
+ .stats{margin-top:36px}
+ .stat dd{font-size:1.6rem}
+ section{padding:64px 0}
+ .proj{padding:20px;gap:22px}
+ .mock{padding:18px;font-size:.8rem}
+ .more,.about-grid,.skills-layout{grid-template-columns:1fr}
+ .globe-box{display:none}
+}
+@media(max-width:420px){.status{font-size:.82rem;padding:7px 13px}.contact .btn{width:100%;padding-left:12px;padding-right:12px}}
+@media print{#progress,#particles,.glow,.grid-bg,.aurora,#to-top,.globe-box{display:none}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 <canvas id="particles" aria-hidden="true"></canvas>
-<div id="cursor-glow" aria-hidden="true"></div>
 <div class="glow" aria-hidden="true"></div>
 <div class="grid-bg" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">ARTEM<b>.</b>KOTLIAR</a>
     <nav aria-label="Sections">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn ghost" href="./assets/resume.pdf">Resume</a>
   </div>
 </header>
-<main id="top">
+<main id="main">
   <div class="wrap hero">
     <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <p class="eyebrow rise">Sheridan College · Cloud Computing Co-op</p>
+    <p class="status rise"><i aria-hidden="true"></i>Open to a 16-month co-op from May 2027</p>
     <h1 class="rise">Artem <span class="grad">Kotliar</span></h1>
-    <p class="tagline rise">Systems that ship. <span class="grad">Cloud that holds.</span></p>
-    <p class="role-line rise" aria-label="Cloud computing student, software builder, peer mentor, founder of Mad Pirate Studios"><span class="prompt">&gt;</span><span id="role-text">Cloud computing student</span><span class="caret" aria-hidden="true"></span></p>
-    <p class="sub rise">I'm a third-year Computer Science student at Sheridan (<span class="metric">3.92 GPA</span>) building software, AWS infrastructure, and games people actually play. <strong>Seeking a <span class="metric">16-month</span> internship from May 2027</strong> — graduating April 2029.</p>
+    <p class="tagline rise">Software developer focused on cloud and backend.</p>
+    <p class="sub rise">Third-year Computer Science (Cloud Computing) student at Sheridan College. I've tested and improved LLM features as an intern, published developer tools with 82 purchases, and built a game with over a million visits.</p>
     <div class="cta rise">
-      <a class="btn" href="#projects">See the work</a>
-      <a class="btn ghost" href="./assets/resume.pdf">Resume (PDF)</a>
+      <a class="btn" href="./assets/resume.pdf">View resume</a>
+      <a class="btn ghost" href="#projects">See projects</a>
       <a class="btn ghost" href="https://github.com/NotRyuzaki01">GitHub</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/artem-kotliar">LinkedIn</a>
     </div>
-    <div class="stats">
-      <div class="stat reveal"><div class="n" data-count="3.92" data-dec="2">0</div><div class="l">Cumulative GPA / 4.0</div></div>
-      <div class="stat reveal d1"><div class="n"><span data-count="1.1" data-dec="1">0</span>M+</div><div class="l">Visits on my published Roblox game</div></div>
-      <div class="stat reveal d2"><div class="n"><span data-count="250">0</span>+</div><div class="l">Students mentored as a Sheridan Peer Mentor</div></div>
-      <div class="stat reveal d3"><div class="n">May 2027</div><div class="l">Available for a 16-month internship</div></div>
-    </div>
-    <p class="scroll-hint" aria-hidden="true">Scroll</p>
+    <dl class="stats">
+      <div class="stat reveal"><dt>Visits to my Roblox game</dt><dd>1.1M+</dd></div>
+      <div class="stat reveal d1"><dt>Purchases of my developer tools</dt><dd>82</dd></div>
+      <div class="stat reveal d2"><dt>GPA out of 4.00</dt><dd>3.92</dd></div>
+      <div class="stat reveal d3"><dt>Students mentored at Sheridan</dt><dd>250+</dd></div>
+    </dl>
   </div>
 
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Python <b>·</b></span><span>AWS <b>·</b></span><span>Docker <b>·</b></span><span>Kubernetes <b>·</b></span><span>React <b>·</b></span><span>TypeScript <b>·</b></span><span>FastAPI <b>·</b></span><span>Java <b>·</b></span><span>C# <b>·</b></span><span>SQL <b>·</b></span><span>PyTorch <b>·</b></span><span>Linux <b>·</b></span><span>Git <b>·</b></span><span>DynamoDB <b>·</b></span><span>Lambda <b>·</b></span><span>CloudFormation <b>·</b></span><span>Python <b>·</b></span><span>AWS <b>·</b></span><span>Docker <b>·</b></span><span>Kubernetes <b>·</b></span><span>React <b>·</b></span><span>TypeScript <b>·</b></span><span>FastAPI <b>·</b></span><span>Java <b>·</b></span><span>C# <b>·</b></span><span>SQL <b>·</b></span><span>PyTorch <b>·</b></span><span>Linux <b>·</b></span><span>Git <b>·</b></span><span>DynamoDB <b>·</b></span><span>Lambda <b>·</b></span><span>CloudFormation <b>·</b></span></div></div>
-
-  <section id="about">
+  <section id="experience">
     <div class="wrap">
-      <p class="kicker reveal">About me</p>
-      <h2 class="reveal">Cloud-first, <em>builder by default.</em></h2>
-      <p class="lede reveal">Four things that explain how I work better than a skills list does.</p>
-      <div class="about-grid">
-        <article class="about-card reveal"><div class="num">01</div><h3>Why cloud</h3><p>Anyone can write code that runs on their laptop. I care about what happens after: <mark>deploys, logs, failures at 2 a.m.</mark> My cloud coursework at Sheridan turned into real systems — serverless APIs, infrastructure as code, monitoring that tells the truth.</p></article>
-        <article class="about-card reveal d1"><div class="num">02</div><h3>How I build</h3><p>Ship something real, then harden it. CyberAware runs live with fallback snapshots when feeds die. <mark>Working and observable</mark> beats clever and fragile, every time.</p></article>
-        <article class="about-card reveal"><div class="num">03</div><h3>Proof over claims</h3><p>A software engineering internship at Resso, a published game with <mark><span class="metric">over a million visits</span></mark>, hackathon builds with demos you can open. Everything on this page links to something you can click, run, or read.</p></article>
-        <article class="about-card reveal d1"><div class="num">04</div><h3>Right now</h3><p>Third year of Sheridan's Honours BCompSc (cloud computing), Peer Mentor on campus, and looking for a <mark><span class="metric">16-month</span> internship starting May 2027</mark> where reliability is the job — not a side quest. Graduating April 2029.</p></article>
+      <p class="kicker reveal">Experience</p>
+      <h2 class="reveal">Where I've <em>worked and studied</em></h2>
+      <div class="xp">
+        <div class="job reveal">
+          <div class="when">Apr 2026 – Aug 2026</div>
+          <div><h3>Software Engineering Intern</h3><p class="where">Resso</p>
+          <ul>
+            <li>Cut invalid LLM responses from <span class="metric">16%</span> to <span class="metric">4%</span> with structured JSON validation and retries.</li>
+            <li>Reduced average token use by <span class="metric">25%</span>, from 2,400 to 1,800 per request.</li>
+            <li>Built an automated testing pipeline that evaluates interview feedback across <span class="metric">100</span> transcripts.</li>
+          </ul></div>
+        </div>
+        <div class="job reveal">
+          <div class="when">2022 – Present</div>
+          <div><h3>Founder &amp; Lead Developer</h3><p class="where">Mad Pirate Studios</p>
+          <ul>
+            <li>Designed, built, and launched a multiplayer Roblox game solo, reaching <span class="metric">1.1M+</span> visits and about <span class="metric">C$4,000</span> in revenue.</li>
+            <li>Run live updates and monetization, using player data to decide what to build next.</li>
+          </ul></div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Aug 2025 – Present</div>
+          <div><h3>Peer Mentor</h3><p class="where">Sheridan College</p>
+          <ul>
+            <li>Mentor <span class="metric">250+</span> incoming students and run one-on-one onboarding sessions.</li>
+            <li>Coordinated <span class="metric">25+</span> campus events, contributing to a <span class="metric">45%</span> increase in participation.</li>
+          </ul></div>
+        </div>
+        <div class="job reveal">
+          <div class="when">Sep 2024 – Apr 2029</div>
+          <div><h3>Honours Bachelor of Computer Science, Cloud Computing</h3><p class="where">Sheridan College</p>
+          <p>GPA <span class="metric">3.92</span> / 4.00. Co-op placement from May 2027, then a final year of study.</p></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section id="projects">
     <div class="wrap">
-      <p class="kicker reveal">Featured projects</p>
-      <h2 class="reveal">Built, shipped, <em>still running.</em></h2>
-      <p class="lede reveal">The short list. Each one is live, demoable, or published — no screenshots of ideas.</p>
+      <p class="kicker reveal">Projects</p>
+      <h2 class="reveal">Things people <em>use, buy, and play</em></h2>
+      <p class="lede reveal">Every project links to a live site, a store listing, or its source code.</p>
 
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b class="metric">1.1M+</b> <span>visits · <span class="metric">97,520</span> favorites</span></div><div class="row"><b class="metric">12.8K+</b> <span>Mad Pirate Studios community members</span></div><div class="row"><b class="metric">~$4,000 CAD</b> <span>revenue · <span class="metric">699,308</span> Robux group funds</span></div><div class="row"><span><span class="metric">593,469</span> Robux spent by players · Luau · live updates</span></div></div></div>
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>1.1M+</b> <span>visits</span></div><div class="row"><b>97,520</b> <span>favorites</span></div><div class="row"><b>12.8K+</b> <span>community members</span></div><div class="row"><b>C$4,000</b> <span>approximate revenue</span></div></div></div>
         <div>
-          <p class="tag">Published game · Founder &amp; Lead Developer</p>
-          <h3>Mad Pirate Studios — Roblox Game</h3>
-          <p>Founder &amp; Lead Developer: designed, built, and shipped a Roblox game solo — game systems, monetization, and live updates for a real player base. Mad Pirate Studios grew to <span class="metric">1.1M+</span> visits, <span class="metric">97,520</span> favorites, and <span class="metric">12.8K+</span> community members, generating approximately <span class="metric">$4,000 CAD</span> in revenue.</p>
-          <div class="chips"><span>Luau</span><span>Game design</span><span>Live operations</span></div>
-          <a class="link" href="https://www.roblox.com/games/103533933740592/1-Speed-Toy-Story-5-Escape">Play the game →</a>
+          <p class="tag">Published game · Solo</p>
+          <h3>Mad Pirate Studios</h3>
+          <p>A multiplayer Roblox game I designed, built, and launched on my own, including game systems, saved player progression, monetization, and live updates.</p>
+          <div class="chips"><span>Luau</span><span>Multiplayer</span><span>Live operations</span></div>
+          <a class="link" href="https://www.roblox.com/games/103533933740592/1-Speed-Toy-Story-5-Escape">Play the game<span aria-hidden="true"> →</span></a>
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>Referral chance</b> <span><span class="metric">30% → 90%</span> to win</span></div><div class="row"><b><span class="metric">10</span> messages</b> <span>per fictional employee</span></div><div class="row"><span>Google · Microsoft · Amazon · Meta · Apple · Shopify · IBM</span></div><div class="row"><span>proof + curiosity win · begging + bluffing lose</span></div></div></div>
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>49 purchases</b> <span>Roblox Gun/Melee System</span></div><div class="row"><b>24 purchases</b> <span>DonutWorth for Minecraft</span></div><div class="row"><b>9 purchases</b> <span>Currency Popup UI System</span></div><div class="row"><b>82</b> <span>purchases in total</span></div></div></div>
         <div>
-          <p class="tag">Live game · LLM API</p>
-          <h3>Refer Madness</h3>
-          <p>A LinkedIn-style parody game for practicing cold outreach: talk your way into an internship referral from <span class="metric">7</span> fictional employees. Browse their feed and profiles, find a genuine opening line, then convince them in <span class="metric">10</span> messages as a referral-chance meter rises or falls with every reply. Upload your resume and the referrers judge your fit.</p>
-          <div class="chips"><span>JavaScript</span><span>Cloudflare Workers</span><span>LLM API</span><span>Game design</span></div>
-          <a class="link" href="https://refer-madness.pages.dev/">Play Refer Madness →</a>
+          <p class="tag">Commercial products</p>
+          <h3>Paid developer tools</h3>
+          <p>Three tools I build, sell, and support on the BuiltByBit marketplace: an event-driven Java economy plugin for Minecraft servers, and combat and UI systems for Roblox developers.</p>
+          <div class="chips"><span>Java</span><span>Luau</span><span>Spigot/Bukkit API</span></div>
+          <p class="links"><a class="link" href="https://builtbybit.com/resources/donutworth.68882/">DonutWorth<span aria-hidden="true"> →</span></a><a class="link" href="https://builtbybit.com/resources/roblox-gun-melee-system.70486/">Gun/Melee System<span aria-hidden="true"> →</span></a><a class="link" href="https://builtbybit.com/resources/currency-popup-ui-system.108494/">Currency Popup<span aria-hidden="true"> →</span></a></p>
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>$</b> <span>cfn-cost-guard risky.yaml</span></div><div class="row"><b>HIGH</b> <span>COST001 · NAT gateway billed hourly</span></div><div class="row"><b>HIGH</b> <span>SEC001 · SSH open to the internet</span></div><div class="row"><span><span class="metric">10</span> checks · <span class="metric">48</span> tests · no AWS account needed</span></div></div></div>
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>$</b> <span>cfn-cost-guard risky.yaml</span></div><div class="row"><b>HIGH</b> <span>COST001 · NAT gateway billed hourly</span></div><div class="row"><b>HIGH</b> <span>SEC001 · SSH open to the internet</span></div><div class="row"><b>LOW</b> <span>COST006 · logs kept forever</span></div></div></div>
         <div>
-          <p class="tag">Open source · AWS + Python</p>
+          <p class="tag">Open source · AWS and Python</p>
           <h3>cfn-cost-guard</h3>
-          <p>A command-line tool and GitHub Action that checks CloudFormation templates for <span class="metric">10</span> cost and security risks before anything is deployed. I made it after a class project had to come down from AWS to stop costing money. It runs offline and is covered by <span class="metric">48</span> automated tests.</p>
+          <p>A command-line tool and GitHub Action that checks CloudFormation templates for <span class="metric">10</span> cost and security risks before anything is deployed. It runs offline and is covered by <span class="metric">48</span> automated tests.</p>
           <div class="chips"><span>Python</span><span>CloudFormation</span><span>pytest</span><span>GitHub Actions</span></div>
-          <a class="link" href="https://github.com/NotRyuzaki01/cfn-cost-guard">Code on GitHub →</a>
+          <a class="link" href="https://github.com/NotRyuzaki01/cfn-cost-guard">View the code<span aria-hidden="true"> →</span></a>
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><img src="./cyberaware/og.png" alt="CyberAware dashboard preview" loading="lazy"></div>
-        <div>
-          <p class="tag">Live site · Security</p>
-          <h3>CyberAware</h3>
-          <p>A free cybersecurity news outlet I built because keeping up shouldn't need five subscriptions. It aggregates <span class="metric">seven</span> security feeds plus critical CVEs from the NVD, with plain-language "what to do" guidance — no sign-ups, no paywalls.</p>
-          <div class="chips"><span>JavaScript</span><span>RSS aggregation</span><span>NVD API</span><span>GitHub Pages</span></div>
-          <a class="link" href="/cyberaware/">Open CyberAware →</a>
-        </div>
-      </article>
-      <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>GET</b> <span>my course chats</span></div><div class="row"><b>POST</b> <span>message → saved once, never lost</span></div><div class="row"><b>Semester ends</b> <span>→ chat becomes read-only</span></div><div class="row"><span>ASP.NET Core MVC · Web API · EF Core · SQLite</span></div></div></div>
+        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>MVC</b> <span>Razor pages for students and admins</span></div><div class="row"><b>API</b> <span>chats, messages, membership checks</span></div><div class="row"><b>EF Core</b> <span>one default chat per course</span></div><div class="row"><b>Tests</b> <span>MSTest and Moq</span></div></div></div>
         <div>
           <p class="tag">Group project · Team of 4</p>
           <h3>ClassMate</h3>
-          <p>A platform where students enroll in their semester courses and talk in course chats. I built the chat feature: REST API, service layer, MVC pages, database migrations, and tests. Simultaneous first messages are handled safely, and chats archive when the semester ends.</p>
-          <div class="chips"><span>C#</span><span>ASP.NET Core MVC</span><span>Entity Framework Core</span><span>SQLite</span><span>MSTest</span></div>
-          <a class="link" href="https://github.com/FarhaanQaisarUsmani-personal/ClassMate">Code on GitHub →</a>
-        </div>
-      </article>
-      <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>POST</b> /scan-receipt <span>→ items detected</span></div><div class="row"><b>GET</b> /inventory <span>→ expiring soon: <span class="metric">3</span></span></div><div class="row"><b>POST</b> /recipes <span>→ use it before you lose it</span></div><div class="row"><span>model: PyTorch/TorchVision · vision: Gemini API</span></div></div></div>
-        <div>
-          <p class="tag">Hackathon · Gemini API + PyTorch</p>
-          <h3>WasteWise</h3>
-          <p>Built at GenAI Genesis: scan a grocery receipt with the Gemini API, get a live inventory, expiration reminders, and recipes for what's about to go bad. FastAPI backend, a custom PyTorch/TorchVision model, Gemini API for receipt reading, React/TypeScript front end, Firebase sync.</p>
-          <div class="chips"><span>FastAPI</span><span>PyTorch</span><span>Gemini API</span><span>React</span><span>Firebase</span></div>
-          <a class="link" href="https://devpost.com/software/wastewise-2lrzn3">See it on Devpost →</a>
+          <p>A platform where students enroll in courses and talk in course chats. I built the chat feature end to end, including the API, pages, migrations, and tests, and made it safe when two students send the first message at once.</p>
+          <div class="chips"><span>C#</span><span>ASP.NET Core MVC</span><span>Entity Framework Core</span><span>SQLite</span></div>
+          <a class="link" href="https://github.com/FarhaanQaisarUsmani-personal/ClassMate">View the code<span aria-hidden="true"> →</span></a>
         </div>
       </article>
 
+      <h3 class="more-title reveal">More projects</h3>
       <div class="more">
-        <a class="reveal" href="/cyberaware/"><span class="idx">07</span><h3>CyberAware — exploited-now list</h3><p>The "patch these first" view: actively exploited vulnerabilities with developer guidance.</p></a>
-        <a class="reveal d1" href="./card/"><span class="idx">08</span><h3>Digital card</h3><p>My contact card — one tap to save my details.</p></a>
+        <a class="reveal" href="https://refer-madness.pages.dev/"><p class="tag">Live game</p><h4>Refer Madness</h4><p>Practice internship outreach by convincing seven AI characters to refer you, with an LLM behind every reply.</p><p class="stack">JavaScript · Cloudflare Workers · LLM API</p></a>
+        <a class="reveal d1" href="/cyberaware/"><p class="tag">Live site</p><h4>CyberAware</h4><p>Security news from seven outlets plus critical CVEs, in plain language, with a saved copy when feeds fail.</p><p class="stack">JavaScript · RSS · NVD API</p></a>
+        <a class="reveal d2" href="https://devpost.com/software/wastewise-2lrzn3"><p class="tag">Hackathon · GenAI Genesis</p><h4>WasteWise</h4><p>Scans grocery receipts into an inventory, then sends expiry reminders and suggests recipes.</p><p class="stack">FastAPI · PyTorch · React · Firebase</p></a>
       </div>
     </div>
   </section>
 
   <section id="skills">
     <div class="wrap">
-      <p class="kicker reveal">Core technical skills</p>
-      <h2 class="reveal">Spin the <em>globe.</em></h2>
-      <p class="lede reveal">Drag it, swipe it, or hover a group to light it up. Everything here is something I've built with, not just read about.</p>
+      <p class="kicker reveal">Skills</p>
+      <h2 class="reveal">Languages, tools, and <em>platforms</em></h2>
       <div class="skills-layout">
-        <div class="globe-box reveal">
-          <canvas id="globe" aria-label="Interactive 3D globe of Artem's skills. Drag to spin."></canvas>
-          <p class="globe-hint">Move your cursor — or swipe sideways on a phone — to spin it.</p>
+        <div class="legend reveal" id="legend">
+          <button type="button" data-color="#70f5e5"><b>Languages</b><span>Python · Java · C# · C++ · SQL · JavaScript · TypeScript · Luau</span></button>
+          <button type="button" data-color="#b4a2ff"><b>Cloud &amp; DevOps</b><span>AWS · EC2 · S3 · IAM · VPC · Lambda · API Gateway · CloudFormation · Docker · Kubernetes · GitHub Actions · Linux · Git</span></button>
+          <button type="button" data-color="#7fd0ff"><b>Backend &amp; data</b><span>ASP.NET Core · Entity Framework Core · Spring Boot · FastAPI · REST APIs · PostgreSQL · SQLite · DynamoDB · Firestore</span></button>
+          <button type="button" data-color="#ffd479"><b>Frontend</b><span>React · HTML &amp; CSS</span></button>
+          <button type="button" data-color="#ff9ecb"><b>AI</b><span>PyTorch · Gemini API</span></button>
         </div>
-        <div class="legend reveal d1" id="legend"></div>
+        <div class="globe-box reveal d1" aria-hidden="true"><canvas id="globe"></canvas></div>
       </div>
     </div>
   </section>
 
-  <section id="experience">
+  <section id="about">
     <div class="wrap">
-      <p class="kicker reveal">Experience &amp; education</p>
-      <h2 class="reveal">Where I've <em>worked and learned.</em></h2>
-      <div class="xp">
-        <div class="job reveal">
-          <div class="when">Apr – Aug 2026</div>
-          <div><h3>Software Engineering Intern</h3><p class="where">Resso</p>
-          <p>Built an automated testing pipeline for LLM-generated interview feedback across <span class="metric">100</span> sample transcripts, implemented structured JSON validation with retries cutting invalid responses from <span class="metric">16%</span> to <span class="metric">4%</span>, and optimized prompts/context from <span class="metric">2,400</span> to <span class="metric">1,800</span> tokens per request.</p></div>
-        </div>
-        <div class="job reveal">
-          <div class="when">Aug 2025 – Present</div>
-          <div><h3>Peer Mentor</h3><p class="where">Sheridan College</p>
-          <p>Mentoring <span class="metric">250+</span> incoming students and coordinating <span class="metric">25+</span> campus outreach events, contributing to a <span class="metric">45%</span> increase in participation — one-on-one onboarding that gets new students into courses and support services faster.</p></div>
-        </div>
-        <div class="job reveal">
-          <div class="when">Sep 2024 – Apr 2029</div>
-          <div><h3>Honours Bachelor of Computer Science — Cloud Computing</h3><p class="where">Sheridan College · Co-op · <span class="metric">3.92 GPA</span></p>
-          <p>Third year now. Between third and fourth year: a <span class="metric">16-month</span> co-op placement starting May 2027, then a final year of study, graduating April 2029.</p></div>
-        </div>
+      <p class="kicker reveal">About</p>
+      <h2 class="reveal">How I <em>work</em></h2>
+      <div class="about-grid">
+        <article class="about-card reveal"><h3>I think past the deploy</h3><p>In my cloud coursework I deployed an app on EC2 in a custom VPC, with private S3 storage and IAM access. I then built cfn-cost-guard to catch expensive or insecure AWS resources before they go live.</p></article>
+        <article class="about-card reveal d1"><h3>I build for real users</h3><p>My game and my developer tools are public, so the work continues after launch. I ship live updates, support what I've released, and use player data to choose what to improve.</p></article>
+        <article class="about-card reveal d2"><h3>I like helping people learn</h3><p>As a peer mentor at Sheridan, I run one-on-one onboarding sessions that help new students find their courses, campus resources, and support services.</p></article>
       </div>
     </div>
   </section>
@@ -396,9 +424,9 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
   <section class="contact" id="contact">
     <div class="wrap">
       <p class="kicker reveal">Contact</p>
-      <h2 class="reveal">Let's build something<br>that <em>stays up.</em></h2>
-      <p class="reveal">I'm looking for a <span class="metric">16-month</span> internship from May 2027 in cloud, software, or data. The fastest way to reach me is email — I actually answer it.</p>
-      <div class="cta reveal" style="justify-content:center">
+      <h2 class="reveal">Let's <em>talk</em></h2>
+      <p class="reveal">I'm looking for a 16-month co-op or internship in software or cloud, starting May 2027. Email is the fastest way to reach me.</p>
+      <div class="cta reveal">
         <a class="btn" href="mailto:artem.kotliar.work@gmail.com">artem.kotliar.work@gmail.com</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/artem-kotliar">LinkedIn</a>
         <a class="btn ghost" href="./assets/resume.pdf">Resume</a>
@@ -409,8 +437,8 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
 <button id="to-top" type="button" aria-label="Back to top">↑</button>
 <footer>
   <div class="wrap foot">
-    <span>© Artem Kotliar · Oakville / Toronto, ON</span>
-    <span><a href="https://github.com/NotRyuzaki01">GitHub</a><a href="https://www.linkedin.com/in/artem-kotliar">LinkedIn</a><a href="/cyberaware/">CyberAware</a><a href="./card/">Card</a></span>
+    <span>© 2027 Artem Kotliar · Oakville / Toronto, ON</span>
+    <span><a href="https://github.com/NotRyuzaki01">GitHub</a><a href="https://www.linkedin.com/in/artem-kotliar">LinkedIn</a><a href="./card/">Contact card</a></span>
   </div>
 </footer>
 <script>
@@ -420,15 +448,6 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* Scroll reveal */
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
-/* Count-up */
-function count(el){
-  var target=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||"0",10),t0=null;
-  if(reduced){el.textContent=target.toFixed(dec);return;}
-  function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=(target*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(step);}
-  requestAnimationFrame(step);
-}
-var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){count(e.target);cio.unobserve(e.target);}});},{threshold:.5});
-document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el);});
 
 /* ===== Dynamic layer ===== */
 var fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -445,45 +464,6 @@ function onScroll(){
 window.addEventListener("scroll",function(){if(!scrollTick){scrollTick=true;requestAnimationFrame(onScroll);}},{passive:true});
 onScroll();
 if(toTop)toTop.addEventListener("click",function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});});
-/* Rotating role line (typewriter) */
-var roleEl=document.getElementById("role-text");
-var ROLES=["Cloud computing student","Software builder","Sheridan Peer Mentor","Founder, Mad Pirate Studios","Seeking a 16-month internship"];
-if(roleEl&&!reduced){
-  var ri=0,ci=ROLES[0].length,deleting=true;
-  function type(){
-    var word=ROLES[ri];
-    if(deleting){ci--;if(ci===0){deleting=false;ri=(ri+1)%ROLES.length;word=ROLES[ri];}}
-    else{ci++;if(ci===word.length){deleting=true;roleEl.textContent=word;setTimeout(type,2100);return;}}
-    roleEl.textContent=word.slice(0,ci);
-    setTimeout(type,deleting?34:62);
-  }
-  setTimeout(type,2100); /* hold first role, then cycle */
-}
-/* Cursor glow + card spotlight + tilt + magnetic buttons (desktop only) */
-if(fine&&!reduced){
-  var glow=document.getElementById("cursor-glow"),gx=innerWidth/2,gy=innerHeight/2,tx=gx,ty=gy;
-  window.addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;if(glow)glow.style.opacity="1";},{passive:true});
-  (function glowLoop(){gx+=(tx-gx)*.08;gy+=(ty-gy)*.08;if(glow)glow.style.transform="translate("+(gx-260)+"px,"+(gy-260)+"px)";requestAnimationFrame(glowLoop);})();
-  document.querySelectorAll(".about-card,.proj,.more a,.stat").forEach(function(card){
-    card.classList.add("tilt");
-    card.addEventListener("pointermove",function(e){
-      var r=card.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-      card.style.setProperty("--mx",(x/r.width*100)+"%");
-      card.style.setProperty("--my",(y/r.height*100)+"%");
-      var rx=((y/r.height)-.5)*-5,ry=((x/r.width)-.5)*6;
-      card.style.transform="perspective(900px) rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg) translateY(-4px)";
-    });
-    card.addEventListener("pointerleave",function(){card.style.transform="";});
-  });
-  document.querySelectorAll(".btn").forEach(function(btn){
-    btn.addEventListener("pointermove",function(e){
-      var r=btn.getBoundingClientRect();
-      var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-      btn.style.transform="translate("+(dx*.16).toFixed(1)+"px,"+(dy*.28-2).toFixed(1)+"px)";
-    });
-    btn.addEventListener("pointerleave",function(){btn.style.transform="";});
-  });
-}
 /* Ambient neuron network: drifting nodes, sparse firing pulses along
    connections, gentle cursor attraction (fine pointers only).
    Pauses when tab hidden; disabled under prefers-reduced-motion. */
@@ -633,23 +613,18 @@ if(pc&&!reduced){
   rafId=requestAnimationFrame(pDraw);
 }
 /* Skills globe */
-var GROUPS=[
- {name:"Languages",color:"#70f5e5",skills:["Python","Java","C#","C++","SQL","TypeScript","Luau"]},
- {name:"Cloud & DevOps",color:"#b4a2ff",skills:["AWS","Docker","Kubernetes","Linux","Git","CloudFormation","Lambda"]},
- {name:"Backend & APIs",color:"#7fd0ff",skills:["FastAPI","ASP.NET Core","REST APIs","API Gateway","DynamoDB"]},
- {name:"Frontend",color:"#ffd479",skills:["React","HTML & CSS","JavaScript"]},
- {name:"ML & Data",color:"#ff9ecb",skills:["PyTorch","Gemini API","Firebase","Firestore"]}
-];
 var legend=document.getElementById("legend"),activeGroup=-1;
+var GROUPS=Array.prototype.map.call(legend.children,function(b){
+  b.style.setProperty("--c",b.dataset.color);
+  return{color:b.dataset.color,skills:b.querySelector("span").textContent.split(" · ")};
+});
 GROUPS.forEach(function(g,i){
-  var b=document.createElement("button");
-  b.innerHTML="<b style='color:"+g.color+"'>"+g.name+"</b><span>"+g.skills.join(" · ")+"</span>";
+  var b=legend.children[i];
   function on(){activeGroup=i;syncLegend();}
   function off(){activeGroup=-1;syncLegend();}
   b.addEventListener("mouseenter",on);b.addEventListener("mouseleave",off);
   b.addEventListener("focus",on);b.addEventListener("blur",off);
   b.addEventListener("click",function(){activeGroup=(activeGroup===i?-1:i);syncLegend();});
-  legend.appendChild(b);
 });
 function syncLegend(){Array.prototype.forEach.call(legend.children,function(b,i){b.classList.toggle("active",i===activeGroup);});}
 var canvas=document.getElementById("globe"),ctx=canvas.getContext("2d");
