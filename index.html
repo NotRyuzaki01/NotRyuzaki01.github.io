@@ -273,7 +273,7 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
       <p class="lede reveal">Four things that explain how I work better than a skills list does.</p>
       <div class="about-grid">
         <article class="about-card reveal"><div class="num">01</div><h3>Why cloud</h3><p>Anyone can write code that runs on their laptop. I care about what happens after: <mark>deploys, logs, failures at 2 a.m.</mark> My cloud coursework at Sheridan turned into real systems — serverless APIs, infrastructure as code, monitoring that tells the truth.</p></article>
-        <article class="about-card reveal d1"><div class="num">02</div><h3>How I build</h3><p>Ship something real, then harden it. CyberAware runs live with fallback snapshots when feeds die. CampusReserve validates every request and logs what matters. <mark>Working and observable</mark> beats clever and fragile, every time.</p></article>
+        <article class="about-card reveal d1"><div class="num">02</div><h3>How I build</h3><p>Ship something real, then harden it. CyberAware runs live with fallback snapshots when feeds die. <mark>Working and observable</mark> beats clever and fragile, every time.</p></article>
         <article class="about-card reveal"><div class="num">03</div><h3>Proof over claims</h3><p>A software engineering internship at Resso, a published game with <mark><span class="metric">over a million visits</span></mark>, hackathon builds with demos you can open. Everything on this page links to something you can click, run, or read.</p></article>
         <article class="about-card reveal d1"><div class="num">04</div><h3>Right now</h3><p>Third year of Sheridan's Honours BCompSc (cloud computing), Peer Mentor on campus, and looking for a <mark><span class="metric">16-month</span> internship starting May 2027</mark> where reliability is the job — not a side quest. Graduating April 2029.</p></article>
       </div>
@@ -317,16 +317,6 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
         </div>
       </article>
       <article class="proj reveal">
-        <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>API Gateway</b> <span>→ validated request</span></div><div class="row"><b>Lambda</b> <span>Python · reservation logic</span></div><div class="row"><b>DynamoDB</b> <span>→ booking confirmed</span></div><div class="row"><span>CloudFormation deploys · CloudWatch logs</span></div></div></div>
-        <div>
-          <p class="tag">AWS · Serverless</p>
-          <h3>CampusReserve</h3>
-          <p>A serverless room-reservation API on AWS: API Gateway in front of Python Lambdas, DynamoDB data models, request validation on every call, CloudFormation for repeatable deploys, and CloudWatch logging so failures are visible instead of silent.</p>
-          <div class="chips"><span>AWS Lambda</span><span>API Gateway</span><span>DynamoDB</span><span>CloudFormation</span><span>Python</span></div>
-          <a class="link" href="https://github.com/NotRyuzaki01">Code on GitHub →</a>
-        </div>
-      </article>
-      <article class="proj reveal">
         <div class="visual"><div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="row"><b>POST</b> /scan-receipt <span>→ items detected</span></div><div class="row"><b>GET</b> /inventory <span>→ expiring soon: <span class="metric">3</span></span></div><div class="row"><b>POST</b> /recipes <span>→ use it before you lose it</span></div><div class="row"><span>model: PyTorch/TorchVision · vision: Gemini API</span></div></div></div>
         <div>
           <p class="tag">Hackathon · Gemini API + PyTorch</p>
@@ -338,8 +328,8 @@ header.scrolled{background:rgba(8,11,16,.9);box-shadow:0 12px 40px rgba(0,0,0,.4
       </article>
 
       <div class="more">
-        <a class="reveal" href="/cyberaware/"><span class="idx">06</span><h3>CyberAware — exploited-now list</h3><p>The "patch these first" view: actively exploited vulnerabilities with developer guidance.</p></a>
-        <a class="reveal d1" href="./card/"><span class="idx">07</span><h3>Digital card</h3><p>My contact card — one tap to save my details.</p></a>
+        <a class="reveal" href="/cyberaware/"><span class="idx">05</span><h3>CyberAware — exploited-now list</h3><p>The "patch these first" view: actively exploited vulnerabilities with developer guidance.</p></a>
+        <a class="reveal d1" href="./card/"><span class="idx">06</span><h3>Digital card</h3><p>My contact card — one tap to save my details.</p></a>
       </div>
     </div>
   </section>
